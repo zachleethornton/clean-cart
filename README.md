@@ -4,6 +4,7 @@ Paste your grocery list from the Notes app and see, for each item, which additiv
 the ones banned or restricted in the EU, UK, Canada, Japan, or Australia/NZ but still allowed in US
 stores. You also get cleaner options and real products from Open Food Facts.
 
+- Optional "ultra-processed foods" mode with less-processed swaps (Settings → Strictness)
 - Works offline for the core checks (installable on iPhone via **Add to Home Screen**)
 - No accounts and no server; lists and settings stay on your phone
 - Data and sources: `src/data/additives.json` · decisions: [DECISIONS.md](DECISIONS.md) · plan: [PLAN.md](PLAN.md)

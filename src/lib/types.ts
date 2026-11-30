@@ -82,7 +82,8 @@ export interface Myth {
   source: Source
 }
 
-export type Strictness = 'bans' | 'all'
+/** 'processed' = everything in 'all', plus ultra-processed food flags and less-processed swaps. */
+export type Strictness = 'bans' | 'all' | 'processed'
 
 export interface Settings {
   vegan: boolean

@@ -82,3 +82,10 @@ describe('describeStatus', () => {
     expect(describeStatus({ status: 'warning_label' }, TODAY)).toBe('Warning label required')
   })
 })
+
+describe('processed strictness', () => {
+  it('shows the same additives as "all"', () => {
+    const processed: Settings = { vegan: false, strictness: 'processed', state: '' }
+    for (const a of KB) expect(isVisible(a, processed, TODAY)).toBe(isVisible(a, all, TODAY))
+  })
+})

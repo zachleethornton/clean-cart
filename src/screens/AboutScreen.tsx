@@ -100,6 +100,65 @@ export function AboutScreen({ settings }: { settings: Settings }) {
       </section>
 
       <section className="space-y-2">
+        <h2 className="text-xl font-semibold">Ultra-processed foods (optional strictness)</h2>
+        <p>
+          If you choose <strong>“Everything above + ultra-processed foods”</strong> in Settings, the app also points out
+          foods that are often <strong>ultra-processed</strong> and suggests less-processed swaps. This is a different
+          kind of flag: it’s about <em>how</em> a food is made, and no peer country bans ultra-processed food.
+        </p>
+        <p>
+          We use the <strong>NOVA</strong> system, the one used in most research: 1 = minimally processed, 2 = culinary
+          ingredients (oil, sugar, salt), 3 = processed (e.g. cheese, canned beans, simple bread), 4 = ultra-processed –
+          industrial formulations with ingredients rarely used at home (high-fructose corn syrup, protein isolates,
+          maltodextrin) or “cosmetic” additives (flavorings, colors, emulsifiers, sweeteners, thickeners).
+        </p>
+        <p>
+          <strong>Evidence: moderate, mostly observational.</strong> Large studies consistently link diets high in
+          ultra-processed food to higher risk of heart disease deaths, type 2 diabetes, and common mental disorders, but
+          those studies show association, not proof of cause. One small controlled trial found people ate about 500 more
+          calories a day on an ultra-processed diet.
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-muted">
+          <li>
+            NOVA judges processing, not nutrition: a whole-grain bread with one emulsifier counts as ultra-processed, while
+            a very salty canned soup may not.
+          </li>
+          <li>
+            Product levels come from Open Food Facts’ NOVA group when available; otherwise we estimate from the ingredient
+            list and say “our estimate”.
+          </li>
+          <li>
+            In the US, HHS and USDA sent a proposed federal definition for final review in August 2026; it isn’t final, and
+            it’s described as a research tool, not a rule. California’s AB 1264 (2025) defines ultra-processed foods for
+            school meals, with phase-outs starting by July 2029.
+          </li>
+        </ul>
+        <ul className="list-disc space-y-1 pl-5 text-[15px]">
+          <li>
+            <ExternalLink href="https://openknowledge.fao.org/handle/20.500.14283/ca5644en">
+              FAO (2019) – Ultra-processed foods, diet quality, and health using the NOVA classification
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href="https://www.bmj.com/content/384/bmj-2023-077310">
+              BMJ (2024) – Umbrella review of ultra-processed food and health outcomes
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href="https://doi.org/10.1016/j.cmet.2019.05.008">
+              Cell Metabolism (2019) – Controlled feeding trial of ultra-processed diets
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href="https://world.openfoodfacts.org/nova">Open Food Facts – NOVA groups</ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href="https://legiscan.com/CA/text/AB1264/2025">California AB 1264 (2025)</ExternalLink>
+          </li>
+        </ul>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="text-xl font-semibold">Commonly claimed, but not supported</h2>
         <p className="text-muted">We looked at these and decided not to flag them.</p>
         <ul className="space-y-2">

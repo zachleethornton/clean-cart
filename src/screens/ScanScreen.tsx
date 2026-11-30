@@ -6,7 +6,22 @@ import { isVisible } from '../lib/assess'
 import { KB } from '../lib/kb'
 import { findAdditives } from '../lib/matcher'
 import { getProduct, OfflineError, productUrl, type OffProduct } from '../lib/off'
+import { NOVA_LABEL, processingOf } from '../lib/processing'
 import type { Settings } from '../lib/types'
+
+function ProcessingSummary({ product }: { product: OffProduct }) {
+  const proc = processingOf(product)
+  if (!proc) return null
+  const upf = proc.group === 4
+  return (
+    <div className={`rounded-lg px-3 py-2 ${upf ? 'bg-info-bg text-info-ink' : 'bg-fine-bg text-fine-ink'}`}>
+      <p className="font-semibold">
+        {NOVA_LABEL[proc.group]} <span className="font-normal">(NOVA {proc.group}{proc.source === 'estimate' ? ', our estimate' : ''})</span>
+      </p>
+      {upf && proc.markers.length > 0 && <p className="text-[15px]">Signs of ultra-processing: {proc.markers.join(', ')}.</p>}
+    </div>
+  )
+}
 
 type State =
   | { status: 'idle' }
@@ -124,6 +139,7 @@ function ProductResult({ state, settings }: { state: State; settings: Settings }
       ) : (
         <p className="font-semibold text-fine-ink">No flagged additives found in the listed ingredients.</p>
       )}
+      {settings.strictness === 'processed' && <ProcessingSummary product={p} />}
       {p.ingredients && (
         <details>
           <summary className="min-h-11 py-2 font-medium text-brand">Show ingredients</summary>

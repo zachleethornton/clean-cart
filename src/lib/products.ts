@@ -4,22 +4,30 @@ import { isVisible } from './assess'
 import { KB } from './kb'
 import { findAdditives, type Match } from './matcher'
 import { OfflineError, searchProducts, type OffProduct } from './off'
+import { processingOf, type Processing } from './processing'
 import type { ParsedItem, Settings } from './types'
 
 export interface CheckedProduct {
   product: OffProduct
   matches: Match[]
+  processing?: Processing
 }
 
 export interface ProductResults {
+  /** Contain at least one flagged additive (under the current settings). */
   flagged: CheckedProduct[]
+  /** Have ingredient data and no flagged additive. */
   clean: CheckedProduct[]
+  /** Subset of `clean` that is not ultra-processed (NOVA 1–3), least processed first. */
+  lessProcessed: CheckedProduct[]
+  /** Subset of `clean` that is ultra-processed (NOVA 4). */
+  ultraProcessed: CheckedProduct[]
   /** How many products had no ingredient data and were skipped. */
   unknown: number
 }
 
 export function classifyProducts(products: OffProduct[], settings: Settings): ProductResults {
-  const out: ProductResults = { flagged: [], clean: [], unknown: 0 }
+  const out: ProductResults = { flagged: [], clean: [], lessProcessed: [], ultraProcessed: [], unknown: 0 }
   const seen = new Set<string>()
   for (const product of products) {
     // OFF often has near-duplicate entries; keep the first (most scanned) of each name+brand.
@@ -33,10 +41,16 @@ export function classifyProducts(products: OffProduct[], settings: Settings): Pr
     const matches = findAdditives(KB, product.ingredients, product.additives).filter(
       (m) => m.additive.kind === 'ingredient' && isVisible(m.additive, settings),
     )
-    if (matches.length) out.flagged.push({ product, matches })
-    else if (product.ingredients) out.clean.push({ product, matches })
-    else out.unknown++
+    const checked: CheckedProduct = { product, matches, processing: processingOf(product) }
+    if (matches.length) out.flagged.push(checked)
+    else if (product.ingredients) {
+      out.clean.push(checked)
+      if (checked.processing?.group === 4) out.ultraProcessed.push(checked)
+      else if (checked.processing) out.lessProcessed.push(checked)
+    } else out.unknown++
   }
+  // Least processed first; within a group keep popularity order (stable sort).
+  out.lessProcessed.sort((a, b) => (a.processing?.group ?? 3) - (b.processing?.group ?? 3))
   return out
 }
 
@@ -47,11 +61,14 @@ export type LookupState =
   | { status: 'offline' }
   | { status: 'error'; message: string }
 
+const LESS_PROCESSED_FILTER = 'nova_group:[1 TO 3]'
+
 /** Fetch and classify products for one list item. Requests are debounced, queued and cached in off.ts. */
 export function useProductLookup(item: ParsedItem, settings: Settings, enabled: boolean, priority: boolean) {
   const [state, setState] = useState<LookupState>({ status: 'idle' })
   const category = CATEGORY_BY_ID[item.categoryId]
   const skip = !category || category.noLookup || category.nonFood
+  const processedMode = settings.strictness === 'processed'
 
   useEffect(() => {
     if (!enabled || skip) return
@@ -60,13 +77,23 @@ export function useProductLookup(item: ParsedItem, settings: Settings, enabled: 
     const timer = setTimeout(async () => {
       setState({ status: 'loading' })
       try {
-        let products = await searchProducts(item.name, { filter: category.offFilter, priority })
-        if (products.filter((p) => p.ingredients).length < 4 && category.keywords[0] && category.id !== 'other') {
+        const filter = category.offFilter
+        let products = await searchProducts(item.name, { filter, priority })
+        const fallbackTerm = category.id !== 'other' ? category.keywords[0] : undefined
+        if (products.filter((p) => p.ingredients).length < 4 && fallbackTerm) {
           // The item's own words found little (e.g. a typo or very specific name); fall back to the category.
-          const more = await searchProducts(category.keywords[0], { filter: category.offFilter, priority })
-          products = [...products, ...more]
+          products = [...products, ...(await searchProducts(fallbackTerm, { filter, priority }))]
         }
-        if (!cancelled) setState({ status: 'done', results: classifyProducts(products, settings) })
+        let results = classifyProducts(products, settings)
+        if (processedMode && results.lessProcessed.length < 3) {
+          // Popular products are often ultra-processed; ask specifically for less-processed ones.
+          const lessFilter = [filter, LESS_PROCESSED_FILTER].filter(Boolean).join(' AND ')
+          const extra = await searchProducts(item.name, { filter: lessFilter, priority })
+          const more =
+            extra.length < 3 && fallbackTerm ? await searchProducts(fallbackTerm, { filter: lessFilter, priority }) : []
+          results = classifyProducts([...products, ...extra, ...more], settings)
+        }
+        if (!cancelled) setState({ status: 'done', results })
       } catch (e) {
         if (cancelled) return
         if (e instanceof OfflineError) setState({ status: 'offline' })

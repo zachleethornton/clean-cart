@@ -54,3 +54,13 @@ Each line: the decision, then the reason.
 ## Barcode (stretch goal)
 - **`@zxing/browser` for camera scanning, loaded only when you tap "Scan a barcode".** iPhone Safari doesn't support the built-in `BarcodeDetector`, and lazy-loading keeps the ~120 KB (gzipped) library out of the main app.
 - **Manual barcode entry is always available** as a fallback.
+
+## Ultra-processed foods (third strictness level)
+- **New strictness option "Everything above + ultra-processed foods".** It includes everything in "Bans, restrictions & warning labels", then adds processing information. Additive flags and badges don't change, so the strongest warnings stay reserved for bans.
+- **Processing uses the NOVA system.** It's the classification behind most ultra-processed-food research and the one Open Food Facts computes for each product.
+- **Shown as a separate blue "Often / Sometimes ultra-processed" tag, not a red badge.** It describes how food is made, the evidence is mostly observational, and no peer country bans it.
+- **Each food category has a typical processing level and a "Less-processed swap" tip.** Levels are set conservatively from typical US products.
+- **Product processing levels prefer Open Food Facts' NOVA group.** When it's missing, we estimate from the ingredient list using NOVA's ultra-processing markers (industrial ingredients such as maltodextrin and protein isolates, plus "cosmetic" additives: flavorings, colors, emulsifiers, sweeteners, thickeners). The app labels these "our estimate" and lists the markers it found.
+- **Conservative marker list.** Lecithin, pectin, citric acid, and annatto don't count, so jam, chocolate, and cheddar aren't labeled ultra-processed just for those.
+- **Less-processed product picks:** if popular matches include fewer than 3 products at NOVA 1–3, the app runs one extra search filtered to `nova_group:[1 TO 3]`. This happens only in this mode.
+- **The About screen explains NOVA, its limits (it judges processing, not nutrition), the strength of the evidence, and US policy status.** The federal definition isn't final as of Nov 2026; California's AB 1264 covers school meals.

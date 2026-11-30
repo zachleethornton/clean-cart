@@ -22,6 +22,11 @@ const STRICTNESS: { value: Strictness; title: string; body: string }[] = [
     title: 'Bans, restrictions & warning labels',
     body: 'Also flag additives that are only restricted or need a warning label abroad, such as Red 40 and Yellow 5 (EU warning label).',
   },
+  {
+    value: 'processed',
+    title: 'Everything above + ultra-processed foods',
+    body: 'Also point out foods that are often ultra-processed (NOVA group 4) and suggest less-processed swaps and products. This is about how food is made, not a ban anywhere.',
+  },
 ]
 
 export function SettingsScreen({
