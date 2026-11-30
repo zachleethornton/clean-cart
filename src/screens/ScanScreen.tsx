@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+import { decodeBarcodeFromFile } from '../lib/barcodeImage'
 import { AdditiveDetail } from '../components/AdditiveDetail'
 import { CameraScanner } from '../components/CameraScanner'
 import { Button, Card, ExternalLink } from '../components/ui'
@@ -51,6 +52,7 @@ function ProcessingSummary({ product }: { product: OffProduct }) {
 type State =
   | { status: 'idle' }
   | { status: 'loading' }
+  | { status: 'reading' }
   | { status: 'notfound'; code: string }
   | { status: 'error'; message: string }
   | { status: 'found'; product: OffProduct }
@@ -59,6 +61,8 @@ export function ScanScreen({ settings, online }: { settings: Settings; online: b
   const [code, setCode] = useState('')
   const [state, setState] = useState<State>({ status: 'idle' })
   const [camera, setCamera] = useState(false)
+  const takeRef = useRef<HTMLInputElement>(null)
+  const pickRef = useRef<HTMLInputElement>(null)
 
   const lookup = async (raw: string) => {
     const clean = raw.replace(/\D/g, '')
@@ -79,6 +83,26 @@ export function ScanScreen({ settings, online }: { settings: Settings; online: b
     }
   }
 
+  const onPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = '' // allow picking the same photo again
+    if (!file) return
+    setCamera(false)
+    setState({ status: 'reading' })
+    try {
+      const found = await decodeBarcodeFromFile(file)
+      if (found) await lookup(found)
+      else
+        setState({
+          status: 'error',
+          message:
+            'Couldn’t read a barcode in that photo. Try again closer up: fill most of the photo with the barcode, hold the phone flat and steady, and avoid glare. Or type the number under the barcode.',
+        })
+    } catch {
+      setState({ status: 'error', message: 'Couldn’t open that photo. Try again, or type the number under the barcode.' })
+    }
+  }
+
   const onCode = useCallback((c: string) => {
     setCamera(false)
     void lookup(c)
@@ -89,16 +113,30 @@ export function ScanScreen({ settings, online }: { settings: Settings; online: b
     <div className="space-y-4">
       <header>
         <h1 className="text-2xl font-bold">Look up a product</h1>
-        <p className="text-muted">Scan a barcode in the store, or type the number under it.</p>
+        <p className="text-muted">Take a picture of the barcode, or type the number under it.</p>
       </header>
 
-      {camera ? (
-        <CameraScanner onCode={onCode} onClose={() => setCamera(false)} />
-      ) : (
-        <Button variant="primary" className="w-full py-3 text-lg" disabled={!online} onClick={() => setCamera(true)}>
-          <span aria-hidden="true">📷 </span>Scan a barcode
+      {/* Hidden file inputs: "capture" opens the camera directly on phones; the other opens the photo library. */}
+      <input ref={takeRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onPhoto} />
+      <input ref={pickRef} type="file" accept="image/*" className="hidden" onChange={onPhoto} />
+
+      <Button
+        variant="primary"
+        className="w-full py-3 text-lg"
+        disabled={!online || state.status === 'reading'}
+        onClick={() => takeRef.current?.click()}
+      >
+        <span aria-hidden="true">📸 </span>Take a picture of the barcode
+      </Button>
+      <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2">
+        <Button disabled={!online || state.status === 'reading'} onClick={() => pickRef.current?.click()}>
+          <span aria-hidden="true">🖼️ </span>Choose a photo
         </Button>
-      )}
+        <Button disabled={!online} onClick={() => setCamera((c) => !c)} aria-pressed={camera}>
+          <span aria-hidden="true">🎥 </span>{camera ? 'Stop live scan' : 'Live scan'}
+        </Button>
+      </div>
+      {camera && <CameraScanner onCode={onCode} onClose={() => setCamera(false)} />}
 
       <form
         className="flex gap-2"
@@ -133,6 +171,7 @@ export function ScanScreen({ settings, online }: { settings: Settings; online: b
 function ProductResult({ state, settings }: { state: State; settings: Settings }) {
   if (state.status === 'idle') return null
   if (state.status === 'loading') return <p role="status">Looking it up…</p>
+  if (state.status === 'reading') return <p role="status">Reading the barcode…</p>
   if (state.status === 'error') return <p role="alert" className="rounded-lg bg-info-bg px-3 py-2 text-info-ink">{state.message}</p>
   if (state.status === 'notfound')
     return (
