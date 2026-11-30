@@ -21,9 +21,13 @@ const FIELDS = [
   'additives_tags',
   'image_front_small_url',
   'nova_group',
+  'allergens_tags',
+  'traces_tags',
+  'labels_tags',
+  'ingredients_analysis_tags',
 ].join(',')
 // Search-a-licious uses slightly different field names.
-const SEARCH_FIELDS = 'code,product_name,product_name_en,brands,ingredients_text,ingredients_text_en,additives,nova_group'
+const SEARCH_FIELDS = 'code,product_name,product_name_en,brands,ingredients_text,ingredients_text_en,additives,nova_group,allergens,traces,labels,ingredients_analysis_tags'
 
 export interface OffProduct {
   code: string
@@ -34,6 +38,11 @@ export interface OffProduct {
   image?: string
   /** NOVA processing group computed by Open Food Facts (1–4), when available. */
   nova?: number
+  /** Allergen tags (e.g. "en:milk"), "may contain" tags, label tags, and vegan/vegetarian analysis tags. */
+  allergens?: string[]
+  traces?: string[]
+  labels?: string[]
+  analysis?: string[]
 }
 
 const CACHE_KEY = 'off-cache-v1'
@@ -142,6 +151,13 @@ interface RawProduct {
   additives?: string[]
   image_front_small_url?: string
   nova_group?: number | string
+  allergens_tags?: string[]
+  allergens?: string[]
+  traces_tags?: string[]
+  traces?: string[]
+  labels_tags?: string[]
+  labels?: string[]
+  ingredients_analysis_tags?: string[]
 }
 
 function cleanBrand(b: string | string[] | undefined): string {
@@ -160,6 +176,10 @@ function toProduct(p: RawProduct): OffProduct | undefined {
     additives: p.additives_tags ?? p.additives ?? [],
     image: p.image_front_small_url,
     nova: p.nova_group ? Number(p.nova_group) || undefined : undefined,
+    allergens: p.allergens_tags ?? p.allergens,
+    traces: p.traces_tags ?? p.traces,
+    labels: p.labels_tags ?? p.labels,
+    analysis: p.ingredients_analysis_tags,
   }
 }
 

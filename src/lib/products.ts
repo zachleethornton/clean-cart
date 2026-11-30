@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CATEGORY_BY_ID } from '../data/categories'
+import { checkProduct, profileItems, profileSearchFilter, worstStatus, type ProfileCheck } from './allergens'
 import { isVisible } from './assess'
 import { KB } from './kb'
 import { findAdditives, type Match } from './matcher'
@@ -11,6 +12,8 @@ export interface CheckedProduct {
   product: OffProduct
   matches: Match[]
   processing?: Processing
+  /** Allergen/diet check against the user's profile (empty hits when no profile). */
+  profile: ProfileCheck
 }
 
 export interface ProductResults {
@@ -24,10 +27,23 @@ export interface ProductResults {
   ultraProcessed: CheckedProduct[]
   /** How many products had no ingredient data and were skipped. */
   unknown: number
+  /** Profile only: no flagged additives and nothing from the profile found (least processed first). */
+  fitsProfile: CheckedProduct[]
+  /** Profile only: contains, may contain, or might contain something on the profile. */
+  profileConflicts: CheckedProduct[]
 }
 
 export function classifyProducts(products: OffProduct[], settings: Settings): ProductResults {
-  const out: ProductResults = { flagged: [], clean: [], lessProcessed: [], ultraProcessed: [], unknown: 0 }
+  const out: ProductResults = {
+    flagged: [],
+    clean: [],
+    lessProcessed: [],
+    ultraProcessed: [],
+    unknown: 0,
+    fitsProfile: [],
+    profileConflicts: [],
+  }
+  const items = profileItems(settings)
   const seen = new Set<string>()
   for (const product of products) {
     // OFF often has near-duplicate entries; keep the first (most scanned) of each name+brand.
@@ -41,7 +57,13 @@ export function classifyProducts(products: OffProduct[], settings: Settings): Pr
     const matches = findAdditives(KB, product.ingredients, product.additives).filter(
       (m) => m.additive.kind === 'ingredient' && isVisible(m.additive, settings),
     )
-    const checked: CheckedProduct = { product, matches, processing: processingOf(product) }
+    const profile = checkProduct(product, items)
+    const checked: CheckedProduct = { product, matches, processing: processingOf(product), profile }
+    if (items.length) {
+      const worst = worstStatus(profile)
+      if (worst === 'contains' || worst === 'traces' || worst === 'unclear') out.profileConflicts.push(checked)
+      else if (worst === 'ok' && !matches.length && product.ingredients) out.fitsProfile.push(checked)
+    }
     if (matches.length) out.flagged.push(checked)
     else if (product.ingredients) {
       out.clean.push(checked)
@@ -50,7 +72,12 @@ export function classifyProducts(products: OffProduct[], settings: Settings): Pr
     } else out.unknown++
   }
   // Least processed first; within a group keep popularity order (stable sort).
-  out.lessProcessed.sort((a, b) => (a.processing?.group ?? 3) - (b.processing?.group ?? 3))
+  const byProcessing = (a: CheckedProduct, b: CheckedProduct) => (a.processing?.group ?? 3) - (b.processing?.group ?? 3)
+  out.lessProcessed.sort(byProcessing)
+  if (settings.strictness === 'processed') out.fitsProfile.sort(byProcessing)
+  // Definite "contains" first, then "may contain", then "check".
+  const rank = { contains: 0, traces: 1, unclear: 2, ok: 3, unknown: 4 }
+  out.profileConflicts.sort((a, b) => rank[worstStatus(a.profile)] - rank[worstStatus(b.profile)])
   return out
 }
 
@@ -91,7 +118,19 @@ export function useProductLookup(item: ParsedItem, settings: Settings, enabled: 
           const extra = await searchProducts(item.name, { filter: lessFilter, priority })
           const more =
             extra.length < 3 && fallbackTerm ? await searchProducts(fallbackTerm, { filter: lessFilter, priority }) : []
-          results = classifyProducts([...products, ...extra, ...more], settings)
+          products = [...products, ...extra, ...more]
+          results = classifyProducts(products, settings)
+        }
+        const profileFilter = profileSearchFilter(settings)
+        if (profileFilter && results.fitsProfile.length < 3) {
+          // Ask Open Food Facts for products without the user's allergens, then double-check them ourselves.
+          const fitFilter = [filter, profileFilter, processedMode ? LESS_PROCESSED_FILTER : undefined]
+            .filter(Boolean)
+            .join(' AND ')
+          const fits = await searchProducts(item.name, { filter: fitFilter, priority })
+          const more = fits.length < 3 && fallbackTerm ? await searchProducts(fallbackTerm, { filter: fitFilter, priority }) : []
+          products = [...products, ...fits, ...more]
+          results = classifyProducts(products, settings)
         }
         if (!cancelled) setState({ status: 'done', results })
       } catch (e) {
@@ -106,7 +145,7 @@ export function useProductLookup(item: ParsedItem, settings: Settings, enabled: 
     }
     // settings object identity changes on every toggle; depend on its fields.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, skip, item.name, item.categoryId, settings.vegan, settings.strictness, priority])
+  }, [enabled, skip, item.name, item.categoryId, settings.vegan, settings.strictness, (settings.avoid ?? []).join(), priority])
 
   return skip ? ({ status: 'idle' } as LookupState) : state
 }

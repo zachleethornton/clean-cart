@@ -1,3 +1,4 @@
+import { ProfileEditor } from '../components/ProfileEditor'
 import { Button, Card } from '../components/ui'
 import { removeKey } from '../lib/storage'
 import type { Settings, Strictness } from '../lib/types'
@@ -42,25 +43,7 @@ export function SettingsScreen({
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">Settings</h1>
 
-      <Card>
-        <label className="flex min-h-11 items-center justify-between gap-4">
-          <span>
-            <span className="block text-lg font-semibold">I’m vegan</span>
-            <span className="text-muted">
-              Hide warnings that only apply to meat and dairy (rBST, ractopamine, poultry washes).
-            </span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            aria-label="I’m vegan: hide warnings that only apply to meat and dairy"
-            aria-checked={settings.vegan}
-            checked={settings.vegan}
-            onChange={(e) => onChange({ ...settings, vegan: e.target.checked })}
-            className="size-7 shrink-0 accent-[var(--color-brand)]"
-          />
-        </label>
-      </Card>
+      <ProfileEditor settings={settings} onChange={onChange} />
 
       <fieldset className="space-y-2">
         <legend className="mb-1 text-lg font-semibold">Strictness</legend>

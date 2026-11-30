@@ -90,6 +90,8 @@ export interface Settings {
   strictness: Strictness
   /** Optional US state, so state laws for your state are called out. */
   state: string
+  /** Profile: allergens and diets to avoid (ids from data/allergens.ts). Vegan is stored in `vegan`. */
+  avoid?: string[]
 }
 
 export interface ParsedItem {

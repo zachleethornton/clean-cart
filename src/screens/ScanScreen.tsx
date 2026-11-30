@@ -7,7 +7,32 @@ import { KB } from '../lib/kb'
 import { findAdditives } from '../lib/matcher'
 import { getProduct, OfflineError, productUrl, type OffProduct } from '../lib/off'
 import { NOVA_LABEL, processingOf } from '../lib/processing'
+import { checkProduct, profileItems, worstStatus } from '../lib/allergens'
+import { ProfileLine } from '../components/ItemCard'
 import type { Settings } from '../lib/types'
+
+function ProfileSummary({ product, settings }: { product: OffProduct; settings: Settings }) {
+  const items = profileItems(settings)
+  if (!items.length) return null
+  const check = checkProduct(product, items)
+  const worst = worstStatus(check)
+  const style =
+    worst === 'contains' ? 'bg-often-bg text-often-ink' : worst === 'ok' ? 'bg-fine-bg text-fine-ink' : 'bg-check-bg text-check-ink'
+  const title = {
+    contains: 'Not right for your profile',
+    traces: 'May not be right for your profile',
+    unclear: 'Check the label for your profile',
+    ok: 'Nothing from your profile listed',
+    unknown: 'No allergen info for this product',
+  }[worst]
+  return (
+    <div className={`rounded-lg px-3 py-2 ${style}`}>
+      <p className="font-semibold">{title}</p>
+      {worst !== 'ok' && worst !== 'unknown' && <ProfileLine check={check} />}
+      <p className="text-sm">Crowd-sourced data. Always read the full label and “may contain” statement.</p>
+    </div>
+  )
+}
 
 function ProcessingSummary({ product }: { product: OffProduct }) {
   const proc = processingOf(product)
@@ -140,6 +165,7 @@ function ProductResult({ state, settings }: { state: State; settings: Settings }
         <p className="font-semibold text-fine-ink">No flagged additives found in the listed ingredients.</p>
       )}
       {settings.strictness === 'processed' && <ProcessingSummary product={p} />}
+      <ProfileSummary product={p} settings={settings} />
       {p.ingredients && (
         <details>
           <summary className="min-h-11 py-2 font-medium text-brand">Show ingredients</summary>

@@ -2,6 +2,7 @@ import { CATEGORY_BY_ID, SECTIONS } from '../data/categories'
 import { ItemCard } from '../components/ItemCard'
 import { Button, CategorySelect } from '../components/ui'
 import type { SavedList, Settings } from '../lib/types'
+import { profileItems } from '../lib/allergens'
 
 export function ResultsScreen({
   list,
@@ -48,6 +49,12 @@ export function ResultsScreen({
           </Button>
         </div>
       </header>
+
+      {profileItems(settings).length > 0 && (
+        <p className="text-[15px] text-muted">
+          Checking for your profile: {profileItems(settings).map((p) => p.label).join(', ')} · change in Settings
+        </p>
+      )}
 
       {!online && (
         <p className="rounded-xl bg-info-bg px-4 py-3 text-info-ink">

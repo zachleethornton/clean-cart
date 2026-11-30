@@ -1,6 +1,8 @@
 import type { Additive, RegionKey, RegionStatus, Settings, StateLaw } from './types'
 import { FOREIGN_REGIONS } from './types'
 
+const MEAT_CATEGORIES = new Set(['beef', 'pork', 'poultry', 'deli-meat', 'seafood'])
+
 export function todayISO(): string {
   return new Date().toISOString().slice(0, 10)
 }
@@ -31,6 +33,9 @@ export function flagLevel(a: Additive, today = todayISO()): FlagLevel {
 /** Does this additive show up under the user's settings? */
 export function isVisible(a: Additive, settings: Settings, today = todayISO()): boolean {
   if (settings.vegan && a.animalOnly) return false
+  // Vegetarians still buy dairy, so only hide farm practices that are about meat.
+  if (settings.avoid?.includes('vegetarian') && a.animalOnly && a.categories.every((c) => MEAT_CATEGORIES.has(c.category)))
+    return false
   const level = flagLevel(a, today)
   if (level === 'none' || level === 'gone') return false
   if (settings.strictness === 'bans') return level === 'strong' || level === 'pending'

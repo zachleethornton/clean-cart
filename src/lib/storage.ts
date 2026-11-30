@@ -39,6 +39,6 @@ export function usePersistent<T>(key: string, initial: T): [T, (v: T | ((prev: T
   return [value, set]
 }
 
-export const DEFAULT_SETTINGS: Settings = { vegan: false, strictness: 'all', state: '' }
+export const DEFAULT_SETTINGS: Settings = { vegan: false, strictness: 'all', state: '', avoid: [] }
 
 export type { SavedList }

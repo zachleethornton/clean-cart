@@ -100,6 +100,55 @@ export function AboutScreen({ settings }: { settings: Settings }) {
       </section>
 
       <section className="space-y-2">
+        <h2 className="text-xl font-semibold">Allergens & diets (your profile)</h2>
+        <p>
+          In Settings you can choose diets (vegan, vegetarian, gluten-free) and allergens, including the 9 major US
+          allergens, specific tree nuts, and others like coconut, mustard, sesame, sulfites, and corn. The app then
+          marks foods that usually contain them, suggests alternatives, and checks products from Open Food Facts.
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-muted">
+          <li>
+            <strong className="text-ink">Contains</strong> – found in the ingredient list or the product’s allergen info.
+          </li>
+          <li>
+            <strong className="text-ink">May contain</strong> – listed in a “may contain” or shared-facility statement.
+          </li>
+          <li>
+            <strong className="text-ink">Check</strong> – an ingredient that often is a problem but isn’t always (plain oats
+            for gluten-free, “tree nuts” without the type, vitamin D3 for vegans).
+          </li>
+          <li>Products with no ingredient or allergen info are never shown as fitting your profile.</li>
+        </ul>
+        <p className="rounded-lg bg-check-bg px-3 py-2 text-check-ink">
+          <strong>Not a safety guarantee.</strong> Open Food Facts is crowd-sourced, recipes change, and “may contain”
+          statements are voluntary in the US. If you have a severe allergy, read every label and follow your doctor’s
+          advice.
+        </p>
+        <p className="text-muted">
+          US labels must declare 9 major allergens (milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat,
+          soy, sesame). Since FDA’s January 2025 guidance, coconut is no longer treated as a tree nut for labeling, so
+          it’s a separate option here.
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-[15px]">
+          <li>
+            <ExternalLink href="https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies">
+              FDA – Food allergies
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href="https://www.fda.gov/food/food-allergensgluten-free-guidance-documents-regulatory-information/frequently-asked-questions-food-allergen-labeling-guidance-industry">
+              FDA – Food allergen labeling FAQ (2025 tree-nut list)
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href="https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/gluten-free-labeling-foods">
+              FDA – “Gluten-free” labeling (under 20 ppm)
+            </ExternalLink>
+          </li>
+        </ul>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="text-xl font-semibold">Ultra-processed foods (optional strictness)</h2>
         <p>
           If you choose <strong>“Everything above + ultra-processed foods”</strong> in Settings, the app also points out

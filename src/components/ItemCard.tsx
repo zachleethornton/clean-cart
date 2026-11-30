@@ -1,5 +1,7 @@
 import { useId, useState } from 'react'
 import { CATEGORY_BY_ID } from '../data/categories'
+import { conflictName } from '../data/allergens'
+import { categoryProfileNotes, profileIds, worstStatus, type ProfileCheck } from '../lib/allergens'
 import { assessCategory } from '../lib/assess'
 import { KB } from '../lib/kb'
 import { productUrl } from '../lib/off'
@@ -31,7 +33,11 @@ export function ItemCard({
   const farm = assessment.additives.filter((x) => x.additive.kind === 'farm_practice')
   const processedMode = settings.strictness === 'processed'
   const upfLevel = processedMode && category.processing !== 'rarely' ? category.processing : undefined
-  const worthPrefetch = assessment.badge !== 'fine' || upfLevel === 'often'
+  const notes = categoryProfileNotes(category.id, settings)
+  const hasProfile = profileIds(settings).length > 0
+  const oftenNotes = notes.filter((n) => n.likelihood === 'often')
+  const sometimesNotes = notes.filter((n) => n.likelihood === 'sometimes')
+  const worthPrefetch = assessment.badge !== 'fine' || upfLevel === 'often' || notes.length > 0
   const lookup = useProductLookup(item, settings, online && (open || (prefetch && worthPrefetch)), open)
   const detailsId = useId()
   const checkboxId = useId()
@@ -62,6 +68,18 @@ export function ItemCard({
           {!category.nonFood && (
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <Badge kind={assessment.badge} />
+              {oftenNotes.length > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-often-bg px-2.5 py-1 text-sm font-semibold text-often-ink">
+                  <span aria-hidden="true">●</span>
+                  Usually has: {oftenNotes.map((n) => conflictName(n.item)).join(', ')}
+                </span>
+              )}
+              {sometimesNotes.length > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-check-bg px-2.5 py-1 text-sm font-semibold text-check-ink">
+                  <span aria-hidden="true">●</span>
+                  Can have: {sometimesNotes.map((n) => conflictName(n.item)).join(', ')}
+                </span>
+              )}
               {upfLevel && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-info-bg px-2.5 py-1 text-sm font-semibold text-info-ink">
                   <span aria-hidden="true">⚙︎</span>
@@ -105,6 +123,22 @@ export function ItemCard({
               </ul>
             </div>
           )}
+          {notes.length > 0 && (
+            <div>
+              <p className="font-semibold">For your profile:</p>
+              <ul className="mt-1 space-y-1.5">
+                {notes.map((n) => (
+                  <li key={n.item.id} className="rounded-lg border border-line px-3 py-2">
+                    <span className="font-medium">{conflictName(n.item)}</span>{' '}
+                    <span className={n.likelihood === 'often' ? 'text-often-ink' : 'text-check-ink'}>
+                      – {n.likelihood === 'often' ? 'usually in this food' : 'in some products'}.
+                    </span>{' '}
+                    <span>{n.swap}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <p>
             <span className="font-semibold">Cleaner picks: </span>
             {category.cleaner}
@@ -141,7 +175,7 @@ export function ItemCard({
             </section>
           )}
 
-          {!category.noLookup && <ProductsSection lookup={lookup} online={online} processedMode={processedMode} />}
+          {!category.noLookup && <ProductsSection lookup={lookup} online={online} processedMode={processedMode} hasProfile={hasProfile} />}
 
           <div className="flex flex-wrap items-center gap-2 text-[15px]">
             <span className="text-muted">Wrong category?</span>
@@ -157,10 +191,12 @@ function ProductsSection({
   lookup,
   online,
   processedMode,
+  hasProfile,
 }: {
   lookup: ReturnType<typeof useProductLookup>
   online: boolean
   processedMode: boolean
+  hasProfile: boolean
 }) {
   if (!online || lookup.status === 'offline')
     return (
@@ -180,7 +216,7 @@ function ProductsSection({
         Couldn’t reach Open Food Facts right now ({lookup.message}). The label guidance above still applies.
       </p>
     )
-  const { flagged, clean, lessProcessed, ultraProcessed, unknown } = lookup.results
+  const { flagged, clean, lessProcessed, ultraProcessed, unknown, fitsProfile, profileConflicts } = lookup.results
   return (
     <section aria-label="Products from Open Food Facts" className="space-y-3">
       <div>
@@ -188,10 +224,33 @@ function ProductsSection({
         {flagged.length === 0 ? (
           <p className="text-muted">None of the popular matches contained a flagged additive.</p>
         ) : (
-          <ProductList items={flagged.slice(0, 6)} flagged showProcessing={processedMode} />
+          <ProductList items={flagged.slice(0, 6)} flagged showProcessing={processedMode} showProfile={hasProfile} />
         )}
       </div>
-      {processedMode ? (
+      {hasProfile ? (
+        <>
+          <div>
+            <h4 className="font-semibold">Fits your profile</h4>
+            {fitsProfile.length === 0 ? (
+              <p className="text-muted">
+                No matching products with complete allergen info found. Use the suggestions above and check labels.
+              </p>
+            ) : (
+              <ProductList items={fitsProfile.slice(0, 6)} showProcessing={processedMode} showProfile />
+            )}
+          </div>
+          {profileConflicts.length > 0 && (
+            <div>
+              <h4 className="font-semibold">Not right for your profile</h4>
+              <ProductList items={profileConflicts.slice(0, 5)} showProfile />
+            </div>
+          )}
+          <p className="text-sm text-muted">
+            “Fits your profile” means nothing on your list was found in the product’s listed ingredients or allergen
+            info. It is not a guarantee: always read the label and “may contain” statement.
+          </p>
+        </>
+      ) : processedMode ? (
         <>
           <div>
             <h4 className="font-semibold">Less-processed picks</h4>
@@ -235,14 +294,16 @@ function ProductList({
   items,
   flagged = false,
   showProcessing = false,
+  showProfile = false,
 }: {
   items: CheckedProduct[]
   flagged?: boolean
   showProcessing?: boolean
+  showProfile?: boolean
 }) {
   return (
     <ul className="mt-1 divide-y divide-line rounded-lg border border-line">
-      {items.map(({ product, matches, processing }) => (
+      {items.map(({ product, matches, processing, profile }) => (
         <li key={product.code} className="px-3 py-2">
           <a
             href={productUrl(product.code)}
@@ -257,6 +318,7 @@ function ProductList({
           {flagged && (
             <span className="block text-sm text-often-ink">Contains: {matches.map((m) => m.additive.short).join(', ')}</span>
           )}
+          {showProfile && <ProfileLine check={profile} />}
           {showProcessing && processing && <ProcessingLine processing={processing} />}
         </li>
       ))}
@@ -271,6 +333,26 @@ export function ProcessingLine({ processing }: { processing: NonNullable<Checked
       {NOVA_LABEL[processing.group]}
       {processing.source === 'estimate' && ' (our estimate)'}
       {upf && processing.markers.length > 0 && <>: {processing.markers.slice(0, 4).join(', ')}</>}
+    </span>
+  )
+}
+
+const HIT_TEXT = { contains: 'Contains', traces: 'May contain', unclear: 'Check' } as const
+
+export function ProfileLine({ check }: { check: ProfileCheck }) {
+  const worst = worstStatus(check)
+  if (worst === 'unknown') return <span className="block text-sm text-muted">No allergen info – check the label</span>
+  if (worst === 'ok') return <span className="block text-sm text-fine-ink">✓ Nothing from your profile listed</span>
+  return (
+    <span className="block text-sm">
+      {check.hits.map((h, i) => (
+        <span key={h.item.id}>
+          {i > 0 && <span className="text-muted"> · </span>}
+          <span className={h.status === 'contains' ? 'text-often-ink' : 'text-check-ink'}>
+            {HIT_TEXT[h.status]} {conflictName(h.item).toLowerCase()} ({h.reason})
+          </span>
+        </span>
+      ))}
     </span>
   )
 }

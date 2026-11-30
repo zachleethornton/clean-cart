@@ -51,7 +51,7 @@ export const CATEGORIES: Category[] = [
     cleaner: 'Fresh or plain frozen vegetables have no additives to worry about.',
   },
   {
-    id: 'bread', label: 'Bread & buns', section: 'Bakery & Bread',
+    id: 'bread', label: 'Bread & buns', section: 'Bakery & Bread', offFilter: 'NOT categories:"en:pickles"',
     processing: 'often',
     swap: "Mass-produced sliced bread is usually ultra-processed (emulsifiers, dough conditioners, added flavors). Bakery bread or loaves with a short list (flour, water, yeast, salt), sourdough, or sprouted-grain bread are less processed.",
     keywords: ['bread', 'loaf', 'sourdough', 'white bread', 'wheat bread', 'whole wheat bread', 'bagel', 'buns', 'hamburger buns', 'hot dog buns', 'rolls', 'dinner rolls', 'english muffins', 'pita', 'naan', 'brioche', 'sandwich bread', 'rye bread', 'ciabatta', 'baguette', 'pizza dough'],

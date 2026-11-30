@@ -4,6 +4,7 @@ Paste your grocery list from the Notes app and see, for each item, which additiv
 the ones banned or restricted in the EU, UK, Canada, Japan, or Australia/NZ but still allowed in US
 stores. You also get cleaner options and real products from Open Food Facts.
 
+- Diet & allergen profile (vegan, vegetarian, gluten-free, the 9 major allergens, specific tree nuts, and more) with alternatives (Settings → My profile)
 - Optional "ultra-processed foods" mode with less-processed swaps (Settings → Strictness)
 - Works offline for the core checks (installable on iPhone via **Add to Home Screen**)
 - No accounts and no server; lists and settings stay on your phone
