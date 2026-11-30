@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { AdditiveDetail } from '../components/AdditiveDetail'
+import { CameraScanner } from '../components/CameraScanner'
 import { Button, Card, ExternalLink } from '../components/ui'
 import { isVisible } from '../lib/assess'
 import { KB } from '../lib/kb'
@@ -17,6 +18,7 @@ type State =
 export function ScanScreen({ settings, online }: { settings: Settings; online: boolean }) {
   const [code, setCode] = useState('')
   const [state, setState] = useState<State>({ status: 'idle' })
+  const [camera, setCamera] = useState(false)
 
   const lookup = async (raw: string) => {
     const clean = raw.replace(/\D/g, '')
@@ -37,12 +39,26 @@ export function ScanScreen({ settings, online }: { settings: Settings; online: b
     }
   }
 
+  const onCode = useCallback((c: string) => {
+    setCamera(false)
+    void lookup(c)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   return (
     <div className="space-y-4">
       <header>
         <h1 className="text-2xl font-bold">Look up a product</h1>
-        <p className="text-muted">Type the number under the barcode to check one product.</p>
+        <p className="text-muted">Scan a barcode in the store, or type the number under it.</p>
       </header>
+
+      {camera ? (
+        <CameraScanner onCode={onCode} onClose={() => setCamera(false)} />
+      ) : (
+        <Button variant="primary" className="w-full py-3 text-lg" disabled={!online} onClick={() => setCamera(true)}>
+          <span aria-hidden="true">📷 </span>Scan a barcode
+        </Button>
+      )}
 
       <form
         className="flex gap-2"

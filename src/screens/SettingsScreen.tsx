@@ -48,6 +48,7 @@ export function SettingsScreen({
           <input
             type="checkbox"
             role="switch"
+            aria-label="I’m vegan: hide warnings that only apply to meat and dairy"
             aria-checked={settings.vegan}
             checked={settings.vegan}
             onChange={(e) => onChange({ ...settings, vegan: e.target.checked })}

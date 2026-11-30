@@ -29,3 +29,28 @@ Each line: the decision, then the reason.
 - **Normalize label text before matching** (FD&C / No. / # / E-number spacing / accents), then whole-word regexes. "FD&C Red No. 40 Lake", "Red #40", "E129", and "allura red" all match; "Red 400" and "unbromated" don't.
 - **Negated claims are ignored** ("no rBST", "titanium dioxide free", "not treated with rBST"), so a label claim doesn't trigger a flag.
 - **Open Food Facts additive tags (e.g. `en:e171`) are used too.** That covers products whose ingredient text is in another language or poorly transcribed.
+
+## Product lookups (Open Food Facts)
+- **Search through OFF's "Search-a-licious" service (`search.openfoodfacts.org`) instead of the classic `/api/v2/search`.** During the build the classic search often returned 503 errors, and it can't search by product name. Search-a-licious was fast, sends CORS headers, and supports `product_name:"tortilla chips" AND countries:"en:united-states"`.
+- **Search by the item's own words (plus brand), not by category tag.** OFF's US category tags are thin (e.g. `en:frostings` has 0 US products), while name search gave on-topic results. If a name finds fewer than 4 products with ingredients, the app retries with the category's main keyword.
+- **Two categories get an extra filter** (frosting → baking decorations, cereal → breakfast cereals). Otherwise "frosting" matches "Frosted Flakes".
+- **Barcode lookups use the classic product endpoint** (`/api/v2/product/{code}`), which was reliable throughout.
+- **Politeness:** one queue for all requests (≥2 s between searches, ≥0.7 s between product lookups), duplicate requests merged, a 400 ms debounce when you change categories, a 15 s timeout, and a 7-day localStorage cache (80 entries max).
+- **Lookups run when you open a card, and in the background only for items that aren't "Usually fine".** That avoids firing a search for every banana and paper towel.
+- **User-Agent: sent, but browsers may drop it.** Chrome and Safari don't let web pages set `User-Agent`. The classic API also gets `app_name=CleanCart` in the URL; Search-a-licious rejects unknown parameters, so it gets only the header.
+- **A product counts as "clean" only if it has ingredient text and no flagged additive under your settings.** Products with no ingredient data are skipped and counted.
+- **If offline or OFF is down, the card says so and keeps the category guidance.** Nothing else depends on the network.
+
+## Interface
+- **Store sections:** Produce, Bakery & Bread, Breakfast, Dairy & Alternatives, Meat/Seafood/Protein, Pantry, Sauces & Condiments, Snacks, Candy & Baking, Beverages, Frozen, Other. This roughly follows a US supermarket walk.
+- **"How we read your list" sits at the top of the results** and opens by itself when something was guessed or not recognized. This avoids an extra review screen on every check.
+- **Category correction uses the native picker (`<select>`).** On iPhone it opens the system wheel with one tap and is fully accessible.
+- **Badge colors:** green "Usually fine", amber "Check the label", and the red-toned badge only for "Commonly contains flagged additives". Icons and text, not only color, carry the meaning.
+- **Lists are saved automatically when checked.** Edits keep your check-marks and category fixes.
+- **Dark mode follows the phone's setting.** All color pairs meet WCAG AA contrast.
+- **Tap targets are at least 44 px**, text is 17 px, and inputs are 16 px or more (so iOS doesn't zoom).
+- **US spelling throughout.**
+
+## Barcode (stretch goal)
+- **`@zxing/browser` for camera scanning, loaded only when you tap "Scan a barcode".** iPhone Safari doesn't support the built-in `BarcodeDetector`, and lazy-loading keeps the ~120 KB (gzipped) library out of the main app.
+- **Manual barcode entry is always available** as a fallback.
