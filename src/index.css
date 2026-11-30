@@ -1,111 +1,81 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* Colors are CSS variables so dark mode only has to redefine them. All text/background pairs
+   below meet WCAG AA (most meet AAA). */
+@theme {
+  --color-paper: #f6f6f2;
+  --color-card: #ffffff;
+  --color-ink: #17201c;
+  --color-muted: #4d5a53;
+  --color-line: #d9ded8;
+  --color-brand: #1f5f4a;
+  --color-brand-ink: #ffffff;
+  --color-brand-soft: #e3efe8;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-fine-bg: #e4f2e9;
+  --color-fine-ink: #18543a;
+  --color-check-bg: #fbf0d6;
+  --color-check-ink: #5f4300;
+  --color-often-bg: #fbe5e1;
+  --color-often-ink: #8a2416;
+  --color-info-bg: #e8eef7;
+  --color-info-ink: #1f3e6b;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    --color-paper: #101513;
+    --color-card: #1a211e;
+    --color-ink: #eef2ef;
+    --color-muted: #b2bdb7;
+    --color-line: #34403a;
+    --color-brand: #6fc7a3;
+    --color-brand-ink: #0d1a14;
+    --color-brand-soft: #1f3129;
+    --color-fine-bg: #183326;
+    --color-fine-ink: #a9e2c3;
+    --color-check-bg: #3a2f12;
+    --color-check-ink: #f3d793;
+    --color-often-bg: #44201b;
+    --color-often-ink: #ffb9ab;
+    --color-info-bg: #1c2a3f;
+    --color-info-ink: #b9d0f5;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light dark;
 }
 
 body {
-  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+summary {
+  cursor: pointer;
+  list-style: none;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+summary::-webkit-details-marker {
+  display: none;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
 }

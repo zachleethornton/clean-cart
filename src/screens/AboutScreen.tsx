@@ -1,0 +1,135 @@
+import { AdditiveDetail } from '../components/AdditiveDetail'
+import { Card, ExternalLink } from '../components/ui'
+import { flagLevel, formatDate } from '../lib/assess'
+import { KB, MYTHS } from '../lib/kb'
+import type { Settings } from '../lib/types'
+
+const LAST_VERIFIED = KB.map((a) => a.lastVerified).sort().slice(-1)[0]
+
+export function AboutScreen({ settings }: { settings: Settings }) {
+  const order = { strong: 0, pending: 1, caution: 2, gone: 3, none: 4 }
+  const sorted = [...KB].sort((a, b) => order[flagLevel(a)] - order[flagLevel(b)] || a.name.localeCompare(b.name))
+  return (
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold">About the data</h1>
+
+      <Card className="border-check-ink/30 bg-check-bg text-check-ink">
+        <h2 className="text-lg font-semibold">Please read</h2>
+        <p>
+          This app is informational only and is <strong>not medical advice</strong>. Regulations change, products are
+          reformulated, and our data can be wrong. <strong>The label on the package is the final word.</strong>
+        </p>
+      </Card>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">What we flag</h2>
+        <p>
+          Additives and farm practices that are <strong>banned or restricted in at least one peer country</strong> –
+          the EU, UK, Canada, Japan, or Australia/New Zealand – but still allowed in US groceries. Viral “banned in
+          Europe” lists are often exaggerated or out of date, so each entry was checked against regulators, legislation,
+          or official guidance. The knowledge base was last verified on {formatDate(LAST_VERIFIED)}.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">What the categories mean</h2>
+        <dl className="space-y-2">
+          <div>
+            <dt className="font-semibold">Banned</dt>
+            <dd className="text-muted">
+              Not permitted in food. In the EU, UK, and Australia/NZ only listed additives are allowed, so “banned” often
+              means “never approved”.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Restricted</dt>
+            <dd className="text-muted">Allowed only in a few specific foods (e.g. Red 3 only in cocktail cherries in the EU).</dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Warning label required</dt>
+            <dd className="text-muted">
+              Allowed, but the package must carry a warning. <strong>A warning label is not a ban.</strong>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Allowed</dt>
+            <dd className="text-muted">Permitted, with normal limits on how much can be used.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Not verified</dt>
+            <dd className="text-muted">We couldn’t confirm the current rule from a reliable source, so we don’t guess.</dd>
+          </div>
+        </dl>
+        <p>
+          Dates matter: a ban that has been adopted but isn’t in force yet is shown as “takes effect” with its date.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">How the badges work</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <strong>Commonly contains flagged additives</strong> – an additive that is banned in a peer country (or already
+            being banned in the US) is common in this kind of food.
+          </li>
+          <li>
+            <strong>Check the label</strong> – some products in this category use a flagged additive.
+          </li>
+          <li>
+            <strong>Usually fine</strong> – nothing on our list is typical here.
+          </li>
+        </ul>
+        <p className="text-muted">
+          Strength-of-evidence notes describe how solid the health concern is – many bans are precautionary rather than
+          based on proven harm in people, and we say so.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">Limits</h2>
+        <ul className="list-disc space-y-1 pl-5 text-muted">
+          <li>Category badges describe typical products, not the one in your hand.</li>
+          <li>
+            Product results come from <ExternalLink href="https://world.openfoodfacts.org">Open Food Facts</ExternalLink>, a
+            crowd-sourced database. Entries can be missing, misspelled, or out of date.
+          </li>
+          <li>Farm practices (rBST, ractopamine, poultry washes) never appear in ingredient lists; look for package claims.</li>
+          <li>US state laws are shown for context; several are being challenged in court.</li>
+          <li>We cover five peer regions; other countries have their own rules.</li>
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">Commonly claimed, but not supported</h2>
+        <p className="text-muted">We looked at these and decided not to flag them.</p>
+        <ul className="space-y-2">
+          {MYTHS.map((m) => (
+            <li key={m.name}>
+              <Card>
+                <p className="font-semibold">{m.name}</p>
+                <p className="text-muted">Claim: “{m.claim}”</p>
+                <p className="mt-1">{m.reality}</p>
+                <p className="mt-1 text-sm">
+                  <ExternalLink href={m.source.url}>{m.source.title}</ExternalLink>
+                </p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">Everything we track</h2>
+        <div className="space-y-2">
+          {sorted.map((a) => (
+            <AdditiveDetail key={a.id} additive={a} settings={settings} />
+          ))}
+        </div>
+      </section>
+
+      <p className="pb-4 text-sm text-muted">
+        Product data © Open Food Facts contributors, available under the Open Database License (ODbL).
+      </p>
+    </div>
+  )
+}

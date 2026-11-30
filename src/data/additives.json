@@ -16,7 +16,7 @@
     "regions": {
       "EU": {
         "status": "banned",
-        "note": "Not authorised as a food additive or flour treatment agent.",
+        "note": "Not authorized as a food additive or flour treatment agent.",
         "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
       },
       "UK": {
@@ -70,7 +70,7 @@
         "note": "School-food law only; starts with the 2026–27 school year."
       }
     ],
-    "concern": "Causes kidney and thyroid tumours in rats and is classed by IARC as 'possibly carcinogenic to humans' (Group 2B). It is supposed to convert to harmless bromide during baking, but measurable residues have been found in finished bread.",
+    "concern": "Causes kidney and thyroid tumors in rats and is classed by IARC as 'possibly carcinogenic to humans' (Group 2B). It is supposed to convert to harmless bromide during baking, but measurable residues have been found in finished bread.",
     "evidence": "moderate",
     "evidenceNote": "Clear cancer findings in animal studies; no direct human data. The concern is mostly about residues when baking doesn't fully convert it.",
     "categories": [
@@ -129,12 +129,12 @@
     "regions": {
       "EU": {
         "status": "banned",
-        "note": "Not authorised as a food additive; also banned since 2005 as a blowing agent in plastics that touch food.",
+        "note": "Not authorized as a food additive; also banned since 2005 as a blowing agent in plastics that touch food.",
         "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
       },
       "UK": {
         "status": "banned",
-        "note": "Not authorised (UK kept the EU list after Brexit).",
+        "note": "Not authorized (UK kept the EU list after Brexit).",
         "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
       },
       "CA": {
@@ -167,7 +167,7 @@
         "source": "https://www.cov.com/en/news-and-insights/insights/2026/02/court-enjoins-texas-sb-25-food-label-warning-requirement"
       }
     ],
-    "concern": "A dough conditioner and flour bleaching agent. During baking it breaks down partly into semicarbazide and urethane; semicarbazide caused tumours in mice at high doses, and urethane is a probable human carcinogen. Workers handling the powder have developed asthma.",
+    "concern": "A dough conditioner and flour bleaching agent. During baking it breaks down partly into semicarbazide and urethane; semicarbazide caused tumors in mice at high doses, and urethane is a probable human carcinogen. Workers handling the powder have developed asthma.",
     "evidence": "limited",
     "evidenceNote": "The cancer concern comes from high-dose animal studies of breakdown products; the amounts in bread are small. The worker-asthma evidence is stronger but isn't about eating it.",
     "categories": [
@@ -218,12 +218,12 @@
     "regions": {
       "EU": {
         "status": "banned",
-        "note": "Not authorised.",
+        "note": "Not authorized.",
         "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
       },
       "UK": {
         "status": "banned",
-        "note": "Not authorised.",
+        "note": "Not authorized.",
         "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
       },
       "CA": {
@@ -259,7 +259,7 @@
         "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB418"
       }
     ],
-    "concern": "Used to keep citrus flavour mixed in sodas. Bromine can build up in body fat, and FDA's own animal studies found harm to the thyroid. FDA concluded it is no longer safe for use in food.",
+    "concern": "Used to keep citrus flavor mixed in sodas. Bromine can build up in body fat, and FDA's own animal studies found harm to the thyroid. FDA concluded it is no longer safe for use in food.",
     "evidence": "moderate",
     "evidenceNote": "FDA-led animal studies showed thyroid effects at levels close to plausible human exposure; that led to the 2024 federal ban.",
     "categories": [
@@ -308,7 +308,7 @@
       },
       "UK": {
         "status": "allowed",
-        "note": "Still authorised in Great Britain; the UK's toxicology committee (COT) did not share EFSA's conclusion.",
+        "note": "Still authorized in Great Britain; the UK's toxicology committee (COT) did not share EFSA's conclusion.",
         "source": "https://cot.food.gov.uk/node/11291"
       },
       "CA": {
@@ -448,9 +448,9 @@
         "source": "https://wvpublic.org/story/health-science/federal-judge-blocks-enforcement-of-state-food-dye-ban/"
       }
     ],
-    "concern": "Caused thyroid tumours in male rats at high doses. US law (the Delaney Clause) bans any color shown to cause cancer in animals, which is why FDA revoked it. FDA says the rat mechanism doesn't occur in humans.",
+    "concern": "Caused thyroid tumors in male rats at high doses. US law (the Delaney Clause) bans any color shown to cause cancer in animals, which is why FDA revoked it. FDA says the rat mechanism doesn't occur in humans.",
     "evidence": "limited",
-    "evidenceNote": "The ban is legal (Delaney Clause) rather than based on evidence of harm in people. It is also one of the dyes linked to behaviour effects in some children.",
+    "evidenceNote": "The ban is legal (Delaney Clause) rather than based on evidence of harm in people. It is also one of the dyes linked to behavior effects in some children.",
     "categories": [
       {
         "category": "candy",
@@ -558,7 +558,7 @@
         "source": "https://www.cov.com/en/news-and-insights/insights/2026/02/court-enjoins-texas-sb-25-food-label-warning-requirement"
       }
     ],
-    "concern": "A 2007 UK study (Southampton) linked mixtures of synthetic dyes to small increases in hyperactivity in some children. California's 2021 OEHHA review concluded synthetic dyes can affect behaviour in some sensitive children.",
+    "concern": "A 2007 UK study (Southampton) linked mixtures of synthetic dyes to small increases in hyperactivity in some children. California's 2021 OEHHA review concluded synthetic dyes can affect behavior in some sensitive children.",
     "evidence": "limited",
     "evidenceNote": "Effects are small and seen in some children, not all. EFSA judged the evidence too weak to change the safe intake level but the EU still required a warning label.",
     "categories": [
@@ -889,12 +889,12 @@
     "regions": {
       "EU": {
         "status": "banned",
-        "note": "Not authorised as a food color.",
+        "note": "Not authorized as a food color.",
         "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
       },
       "UK": {
         "status": "banned",
-        "note": "Not authorised.",
+        "note": "Not authorized.",
         "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
       },
       "CA": {
@@ -933,7 +933,7 @@
         "source": "https://wvpublic.org/story/health-science/federal-judge-blocks-enforcement-of-state-food-dye-ban/"
       }
     ],
-    "concern": "Rarely used. The EU never authorised it, mainly because there wasn't enough safety data. Some older animal studies reported bladder tumours, but those findings are weak.",
+    "concern": "Rarely used. The EU never authorized it, mainly because there wasn't enough safety data. Some older animal studies reported bladder tumors, but those findings are weak.",
     "evidence": "limited",
     "evidenceNote": "The EU decision reflects missing data more than proven harm.",
     "categories": [
@@ -978,16 +978,16 @@
     "regions": {
       "EU": {
         "status": "banned",
-        "note": "Not authorised.",
+        "note": "Not authorized.",
         "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
       },
       "UK": {
         "status": "banned",
-        "note": "Not authorised."
+        "note": "Not authorized."
       },
       "CA": {
         "status": "unclear",
-        "note": "Not found on Canada's permitted colours list in our check, but not confirmed."
+        "note": "Not found on Canada's permitted colors list in our check, but not confirmed."
       },
       "JP": {
         "status": "unclear"
@@ -1048,7 +1048,7 @@
       },
       "UK": {
         "status": "banned",
-        "note": "Not authorised (inherited the EU list).",
+        "note": "Not authorized (inherited the EU list).",
         "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
       },
       "CA": {
@@ -1142,11 +1142,11 @@
     "regions": {
       "EU": {
         "status": "banned",
-        "note": "Never authorised."
+        "note": "Never authorized."
       },
       "UK": {
         "status": "banned",
-        "note": "Never authorised."
+        "note": "Never authorized."
       },
       "CA": {
         "status": "banned",
