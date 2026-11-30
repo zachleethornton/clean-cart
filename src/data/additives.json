@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "potassium-bromate",
+    "name": "Potassium bromate",
+    "short": "Potassium bromate",
+    "aliases": [
+      "potassium bromate",
+      "bromated flour",
+      "bromated wheat flour",
+      "bromated enriched flour",
+      "kbro3"
+    ],
+    "eNumber": "E924",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "note": "Not authorised as a food additive or flour treatment agent.",
+        "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
+      },
+      "UK": {
+        "status": "banned",
+        "effective": "1990-01-01",
+        "note": "UK prohibited its use in 1990.",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "banned",
+        "note": "Not on Health Canada's list of permitted flour treatment agents.",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/2-bleaching-maturing-dough-conditioning-agents.html"
+      },
+      "JP": {
+        "status": "restricted",
+        "note": "Permitted for bread only on condition that it does not remain in the finished product; Japanese bakers largely stopped using it voluntarily.",
+        "source": "https://www.ffcr.or.jp/en/tenka/list-of-designated-additives/list-of-designated-additives.html"
+      },
+      "ANZ": {
+        "status": "banned",
+        "note": "Not permitted under the Food Standards Code.",
+        "source": "https://www.foodstandards.gov.au/consumer/additives"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Permitted in flour and bread up to 75 ppm (21 CFR 172.730). Listed under California Prop 65, so products sold in California may carry a cancer warning.",
+        "source": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.730"
+      }
+    },
+    "usStates": [
+      {
+        "state": "California",
+        "status": "banned",
+        "effective": "2027-01-01",
+        "law": "California Food Safety Act (AB 418, 2023)",
+        "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB418"
+      },
+      {
+        "state": "Arizona",
+        "status": "banned",
+        "scope": "food sold or served at public schools",
+        "law": "HB 2164 (2025)",
+        "note": "School-food law only."
+      },
+      {
+        "state": "Utah",
+        "status": "banned",
+        "effective": "2026-07-01",
+        "scope": "school meals",
+        "law": "HB 402 (2025)",
+        "note": "School-food law only; starts with the 2026–27 school year."
+      }
+    ],
+    "concern": "Causes kidney and thyroid tumours in rats and is classed by IARC as 'possibly carcinogenic to humans' (Group 2B). It is supposed to convert to harmless bromide during baking, but measurable residues have been found in finished bread.",
+    "evidence": "moderate",
+    "evidenceNote": "Clear cancer findings in animal studies; no direct human data. The concern is mostly about residues when baking doesn't fully convert it.",
+    "categories": [
+      {
+        "category": "bread",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "baked-goods",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "flour",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "frozen-meals",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"potassium bromate\" or \"bromated flour\". \"Unbromated flour\" on the label is a good sign. Most big national bread brands have dropped it, but it still turns up in some rolls, buns, and pizza dough.",
+    "sources": [
+      {
+        "title": "21 CFR 172.730 – Potassium bromate (US rule)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.730"
+      },
+      {
+        "title": "Health Canada – List of permitted flour treatment agents",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/2-bleaching-maturing-dough-conditioning-agents.html"
+      },
+      {
+        "title": "California AB 418 – California Food Safety Act",
+        "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB418"
+      },
+      {
+        "title": "IARC Monographs Vol. 73 – Potassium bromate",
+        "url": "https://publications.iarc.who.int/91"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Japan's exact current condition of use could not be confirmed from an official English-language source. New York passed a statewide ban in April 2026 but it was still awaiting the governor's signature in the most recent reports found."
+  },
+  {
+    "id": "azodicarbonamide",
+    "name": "Azodicarbonamide (ADA)",
+    "short": "Azodicarbonamide",
+    "aliases": [
+      "azodicarbonamide",
+      "ada",
+      "azoformamide",
+      "azobisformamide"
+    ],
+    "eNumber": "E927a",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "note": "Not authorised as a food additive; also banned since 2005 as a blowing agent in plastics that touch food.",
+        "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Not authorised (UK kept the EU list after Brexit).",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "allowed",
+        "note": "Permitted in flour and bread up to 45 ppm.",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/2-bleaching-maturing-dough-conditioning-agents.html"
+      },
+      "JP": {
+        "status": "unclear",
+        "note": "Could not verify from an official source."
+      },
+      "ANZ": {
+        "status": "banned",
+        "note": "Not permitted as a food additive under the Food Standards Code.",
+        "source": "https://www.foodstandards.gov.au/consumer/additives"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Permitted in flour up to 45 ppm (21 CFR 172.806). In May 2026 FDA opened a formal post-market safety reassessment.",
+        "source": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.806"
+      }
+    },
+    "usStates": [
+      {
+        "state": "Texas",
+        "status": "warning_label",
+        "effective": "2027-01-01",
+        "law": "SB 25 (2025)",
+        "note": "Warning-label requirement, not a ban. A federal court blocked enforcement against members of major food trade groups in Feb 2026; Texas has appealed.",
+        "source": "https://www.cov.com/en/news-and-insights/insights/2026/02/court-enjoins-texas-sb-25-food-label-warning-requirement"
+      }
+    ],
+    "concern": "A dough conditioner and flour bleaching agent. During baking it breaks down partly into semicarbazide and urethane; semicarbazide caused tumours in mice at high doses, and urethane is a probable human carcinogen. Workers handling the powder have developed asthma.",
+    "evidence": "limited",
+    "evidenceNote": "The cancer concern comes from high-dose animal studies of breakdown products; the amounts in bread are small. The worker-asthma evidence is stronger but isn't about eating it.",
+    "categories": [
+      {
+        "category": "bread",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "baked-goods",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "frozen-meals",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"azodicarbonamide\" in the ingredients, most often in cheap white bread, hamburger and hot-dog buns, and frozen pizza or sandwich bread.",
+    "sources": [
+      {
+        "title": "21 CFR 172.806 – Azodicarbonamide (US rule)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.806"
+      },
+      {
+        "title": "FDA – Chemicals in the food supply under FDA review",
+        "url": "https://www.fda.gov/food/food-chemical-safety/list-select-chemicals-food-supply-under-fda-review"
+      },
+      {
+        "title": "Health Canada – List of permitted flour treatment agents",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/2-bleaching-maturing-dough-conditioning-agents.html"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Japan's status could not be verified. Australia/NZ: sources agree it is not permitted; whether FSANZ calls that a formal 'ban' is a wording question."
+  },
+  {
+    "id": "bvo",
+    "name": "Brominated vegetable oil (BVO)",
+    "short": "BVO",
+    "aliases": [
+      "brominated vegetable oil",
+      "bvo",
+      "brominated soybean oil",
+      "brominated corn oil"
+    ],
+    "eNumber": "E443",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "note": "Not authorised.",
+        "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Not authorised.",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "banned",
+        "effective": "2025-08-30",
+        "note": "Health Canada removed it from the permitted list on 30 Aug 2024, with a one-year transition.",
+        "source": "https://natlawreview.com/article/health-canada-finalizes-brominated-vegetable-oil-ban"
+      },
+      "JP": {
+        "status": "banned",
+        "note": "Not permitted in beverages, as noted in FDA's 2024 revocation rule.",
+        "source": "https://www.govinfo.gov/content/pkg/FR-2024-07-03/html/2024-14300.htm"
+      },
+      "ANZ": {
+        "status": "banned",
+        "note": "Not permitted in beverages, as noted in FDA's 2024 revocation rule.",
+        "source": "https://www.govinfo.gov/content/pkg/FR-2024-07-03/html/2024-14300.htm"
+      },
+      "US": {
+        "status": "banned",
+        "effective": "2024-08-02",
+        "note": "FDA revoked its authorization in July 2024; companies had until 2 Aug 2025 to comply. It should no longer be in US products.",
+        "source": "https://www.fda.gov/food/food-additives-petitions/brominated-vegetable-oil-bvo"
+      }
+    },
+    "usStates": [
+      {
+        "state": "California",
+        "status": "banned",
+        "effective": "2027-01-01",
+        "law": "California Food Safety Act (AB 418, 2023)",
+        "note": "Superseded in practice by the 2024 federal ban.",
+        "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB418"
+      }
+    ],
+    "concern": "Used to keep citrus flavour mixed in sodas. Bromine can build up in body fat, and FDA's own animal studies found harm to the thyroid. FDA concluded it is no longer safe for use in food.",
+    "evidence": "moderate",
+    "evidenceNote": "FDA-led animal studies showed thyroid effects at levels close to plausible human exposure; that led to the 2024 federal ban.",
+    "categories": [
+      {
+        "category": "soda",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "sports-drinks",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Now banned in the US, so you shouldn't find it in current products. If you see it on old stock or an imported drink, skip it.",
+    "sources": [
+      {
+        "title": "FDA – Brominated Vegetable Oil (BVO)",
+        "url": "https://www.fda.gov/food/food-additives-petitions/brominated-vegetable-oil-bvo"
+      },
+      {
+        "title": "Federal Register – Revocation of authorization for BVO (2024)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-07-03/html/2024-14300.htm"
+      }
+    ],
+    "lastVerified": "2026-11-30"
+  },
+  {
+    "id": "titanium-dioxide",
+    "name": "Titanium dioxide",
+    "short": "Titanium dioxide",
+    "aliases": [
+      "titanium dioxide",
+      "tio2",
+      "ci 77891",
+      "color (titanium dioxide)",
+      "titanium dioxide color"
+    ],
+    "eNumber": "E171",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "effective": "2022-08-07",
+        "note": "Banned after EFSA (2021) said it could no longer be considered safe because concerns about DNA damage could not be ruled out.",
+        "source": "https://eur-lex.europa.eu/eli/reg/2022/63/oj"
+      },
+      "UK": {
+        "status": "allowed",
+        "note": "Still authorised in Great Britain; the UK's toxicology committee (COT) did not share EFSA's conclusion.",
+        "source": "https://cot.food.gov.uk/node/11291"
+      },
+      "CA": {
+        "status": "allowed",
+        "note": "Health Canada's 2022 review found no conclusive evidence of a risk at dietary levels.",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/3-colouring-agents.html"
+      },
+      "JP": {
+        "status": "allowed"
+      },
+      "ANZ": {
+        "status": "allowed",
+        "note": "FSANZ reviewed the EFSA opinion and kept it permitted.",
+        "source": "https://www.foodstandards.gov.au/consumer/additives"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Permitted as a color up to 1% of the food's weight. A 2023 petition asks FDA to revoke it; no decision found.",
+        "source": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.575"
+      }
+    },
+    "usStates": [
+      {
+        "state": "Arizona",
+        "status": "banned",
+        "scope": "food sold or served at public schools",
+        "law": "HB 2164 (2025)",
+        "note": "School-food law only."
+      }
+    ],
+    "concern": "A white pigment. EFSA could not rule out that its tiny particles damage DNA, and found that no safe daily intake could be set. Regulators in the UK, Canada, and Australia/NZ looked at the same data and did not ban it.",
+    "evidence": "contested",
+    "evidenceNote": "Genuine scientific disagreement between regulators. EFSA's decision was precautionary rather than based on proven harm in people.",
+    "categories": [
+      {
+        "category": "candy",
+        "prevalence": "common"
+      },
+      {
+        "category": "frosting",
+        "prevalence": "common"
+      },
+      {
+        "category": "gum",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "coffee-creamer",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "baked-goods",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "dressing",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"titanium dioxide\" or \"color (titanium dioxide)\". Common in bright white or pastel candy coatings, white frosting, and powdered donuts.",
+    "sources": [
+      {
+        "title": "EU Regulation 2022/63 (removal of E171)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/63/oj"
+      },
+      {
+        "title": "EFSA – Titanium dioxide: E171 no longer considered safe",
+        "url": "https://www.efsa.europa.eu/en/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive"
+      },
+      {
+        "title": "UK COT statement on titanium dioxide (E171)",
+        "url": "https://cot.food.gov.uk/node/11291"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Health Canada's and Japan's current listings were not re-checked directly in this pass; both have permitted it for years with no reported change."
+  },
+  {
+    "id": "red-3",
+    "name": "Red No. 3 (erythrosine)",
+    "short": "Red 3",
+    "aliases": [
+      "red 3",
+      "fd&c red no. 3",
+      "fd&c red #3",
+      "erythrosine",
+      "erythrosin",
+      "erythrosin b",
+      "red 3 lake"
+    ],
+    "eNumber": "E127",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "restricted",
+        "note": "Allowed only in cocktail cherries, candied cherries, and Bigarreaux cherries.",
+        "source": "https://www.efsa.europa.eu/en/topics/topic/food-colours"
+      },
+      "UK": {
+        "status": "restricted",
+        "note": "Same cherry-only restriction as the EU.",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "allowed",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/3-colouring-agents.html"
+      },
+      "JP": {
+        "status": "allowed",
+        "note": "Permitted as Food Red No. 3."
+      },
+      "ANZ": {
+        "status": "allowed"
+      },
+      "US": {
+        "status": "banned",
+        "effective": "2027-01-15",
+        "note": "FDA revoked its authorization in food in January 2025; food makers have until 15 Jan 2027 to remove it.",
+        "source": "https://www.fda.gov/food/hfp-constituent-updates/fda-revoke-authorization-use-red-no-3-food-and-ingested-drugs"
+      }
+    },
+    "usStates": [
+      {
+        "state": "California",
+        "status": "banned",
+        "effective": "2027-01-01",
+        "law": "California Food Safety Act (AB 418, 2023)",
+        "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB418"
+      },
+      {
+        "state": "West Virginia",
+        "status": "banned",
+        "effective": "2028-01-01",
+        "law": "HB 2354 (2025)",
+        "note": "Statewide sales ban blocked by a federal court (preliminary injunction, Dec 2025). The school-food part is not blocked.",
+        "source": "https://wvpublic.org/story/health-science/federal-judge-blocks-enforcement-of-state-food-dye-ban/"
+      }
+    ],
+    "concern": "Caused thyroid tumours in male rats at high doses. US law (the Delaney Clause) bans any color shown to cause cancer in animals, which is why FDA revoked it. FDA says the rat mechanism doesn't occur in humans.",
+    "evidence": "limited",
+    "evidenceNote": "The ban is legal (Delaney Clause) rather than based on evidence of harm in people. It is also one of the dyes linked to behaviour effects in some children.",
+    "categories": [
+      {
+        "category": "candy",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "frosting",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "cherries",
+        "prevalence": "common"
+      },
+      {
+        "category": "baked-goods",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "cereal",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"Red 3\", \"FD&C Red No. 3\" or \"erythrosine\". Most common in maraschino cherries, conversation hearts, and some pink or red decorating icing.",
+    "sources": [
+      {
+        "title": "FDA – Revoking authorization of Red No. 3 in food",
+        "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-revoke-authorization-use-red-no-3-food-and-ingested-drugs"
+      },
+      {
+        "title": "EFSA – Food colours",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-colours"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "A 2026 Federal Register notice mentions an administrative stay of an effective date; we could not confirm whether it concerns Red No. 3. Treat 15 Jan 2027 as the planned deadline."
+  },
+  {
+    "id": "red-40",
+    "name": "Red No. 40 (Allura Red AC)",
+    "short": "Red 40",
+    "aliases": [
+      "red 40",
+      "fd&c red no. 40",
+      "fd&c red #40",
+      "allura red",
+      "allura red ac",
+      "red 40 lake",
+      "food red 17"
+    ],
+    "eNumber": "E129",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "warning_label",
+        "effective": "2010-07-20",
+        "note": "Allowed, but foods must say: \"may have an adverse effect on activity and attention in children.\"",
+        "source": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj"
+      },
+      "UK": {
+        "status": "warning_label",
+        "note": "Same warning requirement as the EU.",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "allowed",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/3-colouring-agents.html"
+      },
+      "JP": {
+        "status": "allowed",
+        "note": "Permitted as Food Red No. 40."
+      },
+      "ANZ": {
+        "status": "allowed"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Still authorized. FDA announced a voluntary industry phase-out of petroleum-based dyes in April 2025; it has no binding rule behind it.",
+        "source": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply"
+      }
+    },
+    "usStates": [
+      {
+        "state": "California",
+        "status": "banned",
+        "effective": "2027-12-31",
+        "scope": "public school food",
+        "law": "California School Food Safety Act (AB 2316, 2024)",
+        "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2316"
+      },
+      {
+        "state": "West Virginia",
+        "status": "banned",
+        "effective": "2028-01-01",
+        "law": "HB 2354 (2025)",
+        "note": "Statewide sales ban blocked by a federal court (Dec 2025). School-food ban not blocked.",
+        "source": "https://wvpublic.org/story/health-science/federal-judge-blocks-enforcement-of-state-food-dye-ban/"
+      },
+      {
+        "state": "Texas",
+        "status": "warning_label",
+        "effective": "2027-01-01",
+        "law": "SB 25 (2025)",
+        "note": "Warning label, not a ban. Enforcement against major trade-group members blocked by a court (Feb 2026); on appeal.",
+        "source": "https://www.cov.com/en/news-and-insights/insights/2026/02/court-enjoins-texas-sb-25-food-label-warning-requirement"
+      }
+    ],
+    "concern": "A 2007 UK study (Southampton) linked mixtures of synthetic dyes to small increases in hyperactivity in some children. California's 2021 OEHHA review concluded synthetic dyes can affect behaviour in some sensitive children.",
+    "evidence": "limited",
+    "evidenceNote": "Effects are small and seen in some children, not all. EFSA judged the evidence too weak to change the safe intake level but the EU still required a warning label.",
+    "categories": [
+      {
+        "category": "candy",
+        "prevalence": "common"
+      },
+      {
+        "category": "cereal",
+        "prevalence": "common"
+      },
+      {
+        "category": "frosting",
+        "prevalence": "common"
+      },
+      {
+        "category": "sports-drinks",
+        "prevalence": "common"
+      },
+      {
+        "category": "soda",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "snacks",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "chips",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "baked-goods",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "gum",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "juice",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "dessert-mix",
+        "prevalence": "common"
+      },
+      {
+        "category": "condiments",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "ice-cream",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"Red 40\" or \"Red 40 Lake\". Many brands have pledged to drop synthetic dyes by 2026–2027, so check the label even on products you know: recipes are changing.",
+    "sources": [
+      {
+        "title": "EU Regulation 1333/2008 on food additives (Annex V warning)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj"
+      },
+      {
+        "title": "FDA – Phasing out petroleum-based synthetic dyes (Apr 2025)",
+        "url": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply"
+      },
+      {
+        "title": "California OEHHA – Synthetic food dyes and neurobehavioral effects",
+        "url": "https://oehha.ca.gov/risk-assessment/report/health-effects-assessment-potential-neurobehavioral-effects-synthetic-food-dyes-children"
+      }
+    ],
+    "lastVerified": "2026-11-30"
+  },
+  {
+    "id": "yellow-5",
+    "name": "Yellow No. 5 (tartrazine)",
+    "short": "Yellow 5",
+    "aliases": [
+      "yellow 5",
+      "fd&c yellow no. 5",
+      "fd&c yellow #5",
+      "tartrazine",
+      "yellow 5 lake"
+    ],
+    "eNumber": "E102",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "warning_label",
+        "effective": "2010-07-20",
+        "note": "Allowed with the warning: \"may have an adverse effect on activity and attention in children.\"",
+        "source": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj"
+      },
+      "UK": {
+        "status": "warning_label",
+        "note": "Same warning requirement as the EU.",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "allowed",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/3-colouring-agents.html"
+      },
+      "JP": {
+        "status": "allowed",
+        "note": "Permitted as Food Yellow No. 4."
+      },
+      "ANZ": {
+        "status": "allowed"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Still authorized; must be named on the label because some people react to it. Part of FDA's voluntary phase-out request.",
+        "source": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply"
+      }
+    },
+    "usStates": [
+      {
+        "state": "California",
+        "status": "banned",
+        "effective": "2027-12-31",
+        "scope": "public school food",
+        "law": "California School Food Safety Act (AB 2316, 2024)",
+        "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2316"
+      },
+      {
+        "state": "West Virginia",
+        "status": "banned",
+        "effective": "2028-01-01",
+        "law": "HB 2354 (2025)",
+        "note": "Statewide sales ban blocked by a federal court (Dec 2025). School-food ban not blocked.",
+        "source": "https://wvpublic.org/story/health-science/federal-judge-blocks-enforcement-of-state-food-dye-ban/"
+      }
+    ],
+    "concern": "One of the dyes in the Southampton study linking dye mixtures to hyperactivity in some children. It can also cause hives or itching in a small number of sensitive people.",
+    "evidence": "limited",
+    "evidenceNote": "Same evidence picture as Red 40. The allergy-type reaction is real but rare.",
+    "categories": [
+      {
+        "category": "candy",
+        "prevalence": "common"
+      },
+      {
+        "category": "cereal",
+        "prevalence": "common"
+      },
+      {
+        "category": "chips",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "snacks",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "sports-drinks",
+        "prevalence": "common"
+      },
+      {
+        "category": "soda",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "frosting",
+        "prevalence": "common"
+      },
+      {
+        "category": "pickles",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "boxed-meals",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "dessert-mix",
+        "prevalence": "common"
+      },
+      {
+        "category": "condiments",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"Yellow 5\" or \"tartrazine\". Shows up in bright yellow or green snacks, pickles, candy, and some boxed mac and cheese.",
+    "sources": [
+      {
+        "title": "EU Regulation 1333/2008 on food additives (Annex V warning)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj"
+      },
+      {
+        "title": "FDA – Phasing out petroleum-based synthetic dyes (Apr 2025)",
+        "url": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply"
+      }
+    ],
+    "lastVerified": "2026-11-30"
+  },
+  {
+    "id": "yellow-6",
+    "name": "Yellow No. 6 (Sunset Yellow FCF)",
+    "short": "Yellow 6",
+    "aliases": [
+      "yellow 6",
+      "fd&c yellow no. 6",
+      "fd&c yellow #6",
+      "sunset yellow",
+      "sunset yellow fcf",
+      "yellow 6 lake"
+    ],
+    "eNumber": "E110",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "warning_label",
+        "effective": "2010-07-20",
+        "note": "Allowed with the children's activity/attention warning.",
+        "source": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj"
+      },
+      "UK": {
+        "status": "warning_label",
+        "note": "Same warning requirement as the EU.",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "allowed",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/3-colouring-agents.html"
+      },
+      "JP": {
+        "status": "allowed",
+        "note": "Permitted as Food Yellow No. 5."
+      },
+      "ANZ": {
+        "status": "allowed"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Still authorized; part of FDA's voluntary phase-out request.",
+        "source": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply"
+      }
+    },
+    "usStates": [
+      {
+        "state": "California",
+        "status": "banned",
+        "effective": "2027-12-31",
+        "scope": "public school food",
+        "law": "California School Food Safety Act (AB 2316, 2024)",
+        "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2316"
+      },
+      {
+        "state": "West Virginia",
+        "status": "banned",
+        "effective": "2028-01-01",
+        "law": "HB 2354 (2025)",
+        "note": "Statewide sales ban blocked by a federal court (Dec 2025). School-food ban not blocked.",
+        "source": "https://wvpublic.org/story/health-science/federal-judge-blocks-enforcement-of-state-food-dye-ban/"
+      }
+    ],
+    "concern": "One of the dyes in the Southampton study linking dye mixtures to hyperactivity in some children.",
+    "evidence": "limited",
+    "evidenceNote": "Same evidence picture as Red 40.",
+    "categories": [
+      {
+        "category": "candy",
+        "prevalence": "common"
+      },
+      {
+        "category": "cereal",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "chips",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "snacks",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "sports-drinks",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "soda",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "frosting",
+        "prevalence": "common"
+      },
+      {
+        "category": "boxed-meals",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "dessert-mix",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"Yellow 6\" or \"sunset yellow\". Often in orange-colored snacks, cheese-flavored crackers, and candy.",
+    "sources": [
+      {
+        "title": "EU Regulation 1333/2008 on food additives (Annex V warning)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj"
+      },
+      {
+        "title": "FDA – Phasing out petroleum-based synthetic dyes (Apr 2025)",
+        "url": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply"
+      }
+    ],
+    "lastVerified": "2026-11-30"
+  },
+  {
+    "id": "green-3",
+    "name": "Green No. 3 (Fast Green FCF)",
+    "short": "Green 3",
+    "aliases": [
+      "green 3",
+      "fd&c green no. 3",
+      "fd&c green #3",
+      "fast green fcf",
+      "fast green",
+      "green 3 lake"
+    ],
+    "eNumber": "E143",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "note": "Not authorised as a food color.",
+        "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Not authorised.",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "allowed",
+        "note": "Permitted, capped at 100 ppm.",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/3-colouring-agents.html"
+      },
+      "JP": {
+        "status": "allowed",
+        "note": "Permitted as Food Green No. 3."
+      },
+      "ANZ": {
+        "status": "allowed"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Still authorized; part of FDA's voluntary phase-out request.",
+        "source": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply"
+      }
+    },
+    "usStates": [
+      {
+        "state": "California",
+        "status": "banned",
+        "effective": "2027-12-31",
+        "scope": "public school food",
+        "law": "California School Food Safety Act (AB 2316, 2024)",
+        "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2316"
+      },
+      {
+        "state": "West Virginia",
+        "status": "banned",
+        "effective": "2028-01-01",
+        "law": "HB 2354 (2025)",
+        "note": "Statewide sales ban blocked by a federal court (Dec 2025).",
+        "source": "https://wvpublic.org/story/health-science/federal-judge-blocks-enforcement-of-state-food-dye-ban/"
+      }
+    ],
+    "concern": "Rarely used. The EU never authorised it, mainly because there wasn't enough safety data. Some older animal studies reported bladder tumours, but those findings are weak.",
+    "evidence": "limited",
+    "evidenceNote": "The EU decision reflects missing data more than proven harm.",
+    "categories": [
+      {
+        "category": "candy",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "ice-cream",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "frosting",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"Green 3\" or \"Fast Green\". Uncommon; occasionally in mint-flavored or green candy and ice cream.",
+    "sources": [
+      {
+        "title": "FDA – Phasing out petroleum-based synthetic dyes (Apr 2025)",
+        "url": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply"
+      },
+      {
+        "title": "21 CFR 74.203 – FD&C Green No. 3",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.203"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Australia/NZ status taken from secondary sources."
+  },
+  {
+    "id": "citrus-red-2",
+    "name": "Citrus Red No. 2",
+    "short": "Citrus Red 2",
+    "aliases": [
+      "citrus red 2",
+      "citrus red no. 2",
+      "citrus red #2"
+    ],
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "note": "Not authorised.",
+        "source": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en"
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Not authorised."
+      },
+      "CA": {
+        "status": "unclear",
+        "note": "Not found on Canada's permitted colours list in our check, but not confirmed."
+      },
+      "JP": {
+        "status": "unclear"
+      },
+      "ANZ": {
+        "status": "unclear"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Allowed only on the peel of some Florida oranges. FDA proposed revoking it in July 2026, saying industry seems to have stopped using it; not final yet.",
+        "source": "https://www.fda.gov/news-events/press-announcements/fda-takes-further-steps-remove-outdated-authorizations-color-additives-food"
+      }
+    },
+    "usStates": [],
+    "concern": "Classed by IARC as 'possibly carcinogenic' (Group 2B) based on animal studies. It is only on orange peels, so the main concern is if you zest or candy the peel.",
+    "evidence": "limited",
+    "evidenceNote": "Animal data only; exposure is tiny unless you eat the peel.",
+    "categories": [
+      {
+        "category": "fruit",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Oranges dyed this way must be labeled \"Color added\" on the sticker, bag, or bin sign. Avoid those if you'll zest the peel.",
+    "sources": [
+      {
+        "title": "FDA – Further steps to remove outdated color additive authorizations (2026)",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-takes-further-steps-remove-outdated-authorizations-color-additives-food"
+      },
+      {
+        "title": "21 CFR 74.302 – Citrus Red No. 2",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.302"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Canada, Japan, and Australia/NZ status not verified. Whether FDA has finalized the revocation could not be confirmed as of Nov 2026."
+  },
+  {
+    "id": "propylparaben",
+    "name": "Propylparaben",
+    "short": "Propylparaben",
+    "aliases": [
+      "propylparaben",
+      "propyl paraben",
+      "propyl p-hydroxybenzoate",
+      "propyl 4-hydroxybenzoate",
+      "propyl parahydroxybenzoate"
+    ],
+    "eNumber": "E216",
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "effective": "2006-01-01",
+        "note": "Removed from the EU list of permitted additives in 2006.",
+        "source": "https://eur-lex.europa.eu/eli/dir/2006/52/oj"
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Not authorised (inherited the EU list).",
+        "source": "https://www.food.gov.uk/business-guidance/approved-additives-and-e-numbers"
+      },
+      "CA": {
+        "status": "allowed",
+        "note": "Still permitted; Health Canada has proposed narrowing its allowed uses.",
+        "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/11-preservatives.html"
+      },
+      "JP": {
+        "status": "allowed",
+        "note": "Parabens are permitted in a few foods such as soy sauce and vinegar."
+      },
+      "ANZ": {
+        "status": "unclear"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Generally recognized as safe (GRAS).",
+        "source": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1670"
+      }
+    },
+    "usStates": [
+      {
+        "state": "California",
+        "status": "banned",
+        "effective": "2027-01-01",
+        "law": "California Food Safety Act (AB 418, 2023)",
+        "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB418"
+      },
+      {
+        "state": "Arizona",
+        "status": "banned",
+        "scope": "food sold or served at public schools",
+        "law": "HB 2164 (2025)",
+        "note": "School-food law only."
+      },
+      {
+        "state": "Utah",
+        "status": "banned",
+        "effective": "2026-07-01",
+        "scope": "school meals",
+        "law": "HB 402 (2025)",
+        "note": "School-food law only."
+      }
+    ],
+    "concern": "A preservative. EFSA (2004) could not set a safe intake because rat studies showed effects on male reproductive hormones and sperm. It is a suspected hormone (endocrine) disruptor.",
+    "evidence": "limited",
+    "evidenceNote": "Based on animal studies; the human relevance at food levels is uncertain. Use in food has been declining.",
+    "categories": [
+      {
+        "category": "tortillas",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "baked-goods",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "frosting",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"propylparaben\" (sometimes written \"propyl paraben\"). Mostly in some tortillas, snack cakes, and muffins.",
+    "sources": [
+      {
+        "title": "EU Directive 2006/52/EC (removed E216/E217)",
+        "url": "https://eur-lex.europa.eu/eli/dir/2006/52/oj"
+      },
+      {
+        "title": "EFSA opinion on parabens (2004)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/83"
+      },
+      {
+        "title": "Health Canada – List of permitted preservatives",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/11-preservatives.html"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Australia/NZ status not verified. The 2006 EU removal date is the directive's adoption year; national application dates varied slightly."
+  },
+  {
+    "id": "olestra",
+    "name": "Olestra (Olean)",
+    "short": "Olestra",
+    "aliases": [
+      "olestra",
+      "olean",
+      "sucrose polyester"
+    ],
+    "kind": "ingredient",
+    "animalOnly": false,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "note": "Never authorised."
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Never authorised."
+      },
+      "CA": {
+        "status": "banned",
+        "note": "Never approved."
+      },
+      "JP": {
+        "status": "unclear"
+      },
+      "ANZ": {
+        "status": "unclear"
+      },
+      "US": {
+        "status": "allowed",
+        "note": "Approved in 1996 for savory snacks; rarely used today.",
+        "source": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.867"
+      }
+    },
+    "usStates": [],
+    "concern": "A fat substitute your body doesn't absorb. It can cause cramps and loose stools and reduces absorption of vitamins A, D, E, and K (US products have those vitamins added back).",
+    "evidence": "moderate",
+    "evidenceNote": "The digestive effects are well documented; it is not considered toxic.",
+    "categories": [
+      {
+        "category": "chips",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Look for \"olestra\" or \"Olean\", usually in \"light\" or \"fat-free\" potato chips. Rare now.",
+    "sources": [
+      {
+        "title": "21 CFR 172.867 – Olestra",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.867"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "EU/UK/Canada status is from secondary sources (it simply never appears on their permitted lists); no official 'ban' document exists. Japan and Australia/NZ not verified."
+  },
+  {
+    "id": "rbst",
+    "name": "rBST / rBGH (artificial growth hormone in dairy cows)",
+    "short": "rBST",
+    "aliases": [
+      "rbst",
+      "rbgh",
+      "recombinant bovine somatotropin",
+      "recombinant bovine growth hormone",
+      "sometribove",
+      "posilac"
+    ],
+    "kind": "farm_practice",
+    "animalOnly": true,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "effective": "2000-01-01",
+        "note": "Use on EU farms is prohibited; imports of dairy from treated cows are not banned.",
+        "source": "https://eur-lex.europa.eu/eli/dec/1999/879/oj"
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Not permitted (inherited EU rule)."
+      },
+      "CA": {
+        "status": "banned",
+        "note": "Never approved, because of risks to the cows' health (not human health).",
+        "source": "https://www.canada.ca/en/health-canada/services/drugs-health-products/veterinary-drugs/factsheets-faq/hormonal-growth-promoters.html"
+      },
+      "JP": {
+        "status": "unclear",
+        "note": "Reported as not approved for use; not verified from an official source."
+      },
+      "ANZ": {
+        "status": "banned",
+        "note": "Reported as not approved for use; not verified from an official source."
+      },
+      "US": {
+        "status": "allowed",
+        "note": "FDA approved it in 1993. Use has dropped a lot; many dairies and brands now avoid it."
+      }
+    },
+    "usStates": [],
+    "concern": "The bans elsewhere are mainly about animal welfare (more udder infections and lameness in cows). Treated milk has higher levels of IGF-1, a growth factor; whether that matters for people is debated, and the joint FAO/WHO expert committee found no human health risk.",
+    "evidence": "contested",
+    "evidenceNote": "Strong evidence of harm to cows; weak and disputed evidence of harm to people.",
+    "categories": [
+      {
+        "category": "dairy-milk",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "cheese",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "yogurt",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "ice-cream",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "butter",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "This won't be in the ingredient list. Look for \"from cows not treated with rBST\" or a USDA Organic seal (organic rules forbid it).",
+    "sources": [
+      {
+        "title": "EU Council Decision 1999/879/EC on BST",
+        "url": "https://eur-lex.europa.eu/eli/dec/1999/879/oj"
+      },
+      {
+        "title": "Health Canada – Hormonal growth promoters Q&A",
+        "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/veterinary-drugs/factsheets-faq/hormonal-growth-promoters.html"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Japan and Australia/NZ status from secondary sources only."
+  },
+  {
+    "id": "ractopamine",
+    "name": "Ractopamine (growth drug in pigs and cattle)",
+    "short": "Ractopamine",
+    "aliases": [
+      "ractopamine",
+      "paylean",
+      "optaflexx",
+      "topmax"
+    ],
+    "kind": "farm_practice",
+    "animalOnly": true,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "note": "Beta-agonist growth promoters are prohibited in EU farm animals, and meat from treated animals can't be imported.",
+        "source": "https://eur-lex.europa.eu/eli/dir/1996/22/oj"
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Retained the EU prohibition."
+      },
+      "CA": {
+        "status": "allowed",
+        "note": "Permitted in feed for finishing pigs, cattle, and turkeys, though reportedly little used."
+      },
+      "JP": {
+        "status": "restricted",
+        "note": "Not approved for Japanese farms, but imported meat may contain residues within set limits."
+      },
+      "ANZ": {
+        "status": "unclear",
+        "note": "Secondary sources list Australia as permitting it; not verified."
+      },
+      "US": {
+        "status": "allowed",
+        "note": "FDA-approved feed additive. Many large US pork packers stopped using it to export to China."
+      }
+    },
+    "usStates": [],
+    "concern": "Boosts lean muscle in the weeks before slaughter. The EU objects on precautionary grounds (limited human data, possible heart-rate effects) and animal-welfare grounds. The Codex food standards body set a safe residue limit in 2012.",
+    "evidence": "limited",
+    "evidenceNote": "Only one small human study exists; international bodies disagree.",
+    "categories": [
+      {
+        "category": "pork",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "beef",
+        "prevalence": "sometimes"
+      },
+      {
+        "category": "deli-meat",
+        "prevalence": "sometimes"
+      }
+    ],
+    "shopperTip": "Not listed on labels. Look for USDA Organic, \"no beta-agonists\", \"ractopamine-free\", or third-party welfare seals.",
+    "sources": [
+      {
+        "title": "EU Directive 96/22/EC (ban on beta-agonists in farm animals)",
+        "url": "https://eur-lex.europa.eu/eli/dir/1996/22/oj"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Canada, Japan, and Australia/NZ statuses are from secondary sources. The UK's current position wasn't confirmed from an official page."
+  },
+  {
+    "id": "poultry-washes",
+    "name": "Chlorine and antimicrobial washes on poultry",
+    "short": "Chlorine-washed chicken",
+    "aliases": [
+      "chlorine dioxide",
+      "acidified sodium chlorite",
+      "peroxyacetic acid",
+      "peracetic acid",
+      "cetylpyridinium chloride"
+    ],
+    "kind": "farm_practice",
+    "animalOnly": true,
+    "regions": {
+      "EU": {
+        "status": "banned",
+        "note": "Only potable water may be used to wash poultry carcasses unless a substance is specifically approved, and none is approved for poultry.",
+        "source": "https://eur-lex.europa.eu/eli/reg/2004/853/oj"
+      },
+      "UK": {
+        "status": "banned",
+        "note": "Same rule as the EU."
+      },
+      "CA": {
+        "status": "unclear",
+        "note": "Reported to permit some antimicrobial washes; not verified."
+      },
+      "JP": {
+        "status": "unclear"
+      },
+      "ANZ": {
+        "status": "unclear",
+        "note": "Reported to permit chlorinated water in poultry processing; not verified."
+      },
+      "US": {
+        "status": "allowed",
+        "note": "USDA allows several antimicrobial rinses during processing."
+      }
+    },
+    "usStates": [],
+    "concern": "The EU's objection is mainly that washes can make up for poor hygiene earlier in the chain, not that the rinse residue is toxic. EFSA has said the residues are unlikely to be a health risk.",
+    "evidence": "limited",
+    "evidenceNote": "This is a food-safety-systems debate, not a strong chemical-toxicity concern.",
+    "categories": [
+      {
+        "category": "poultry",
+        "prevalence": "common"
+      }
+    ],
+    "shopperTip": "Not on the label. Air-chilled chicken is typically processed with less water and fewer chemical rinses; organic chicken can still be rinsed with some approved antimicrobials.",
+    "sources": [
+      {
+        "title": "EU Regulation 853/2004 (Article 3(2), surface decontamination)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2004/853/oj"
+      },
+      {
+        "title": "NPR – Europe deplores America's 'chlorinated chicken' (2025)",
+        "url": "https://www.npr.org/sections/shots-health-news/2025/04/15/nx-s1-5364940/chlorinated-chicken-trump-tariffs-uk-eu"
+      }
+    ],
+    "lastVerified": "2026-11-30",
+    "uncertain": "Canada, Japan, and Australia/NZ positions not verified."
+  }
+]

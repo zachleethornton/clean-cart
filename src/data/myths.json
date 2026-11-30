@@ -1,0 +1,56 @@
+[
+  {
+    "name": "BHA (butylated hydroxyanisole, E320)",
+    "claim": "Banned in Europe.",
+    "reality": "Permitted in the EU, UK, Canada, Japan, and Australia/NZ with limits. It is listed under California Prop 65 (a warning label, not a ban), and FDA opened a safety reassessment in February 2026. Worth watching, but it doesn't meet this app's bar today.",
+    "source": { "title": "FDA – Chemicals in the food supply under FDA review", "url": "https://www.fda.gov/food/food-chemical-safety/list-select-chemicals-food-supply-under-fda-review" }
+  },
+  {
+    "name": "BHT (butylated hydroxytoluene, E321)",
+    "claim": "Banned in Europe and Japan.",
+    "reality": "Permitted in the EU, UK, and Japan with limits. FDA began reviewing it in May 2026. Not flagged by this app.",
+    "source": { "title": "FDA – Chemicals in the food supply under FDA review", "url": "https://www.fda.gov/food/food-chemical-safety/list-select-chemicals-food-supply-under-fda-review" }
+  },
+  {
+    "name": "TBHQ (E319)",
+    "claim": "Banned in Europe and Japan.",
+    "reality": "Authorised in the EU as E319 with limits. Sources conflict on Japan, and we could not verify a Japanese ban. Not flagged by this app.",
+    "source": { "title": "EU food additives database", "url": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en" }
+  },
+  {
+    "name": "Blue 1 and Blue 2 (E133, E132)",
+    "claim": "Banned in Europe like other dyes.",
+    "reality": "Both are permitted in the EU without the children's warning label. Not flagged by this app, though they are part of FDA's voluntary dye phase-out request.",
+    "source": { "title": "EFSA – Food colours", "url": "https://www.efsa.europa.eu/en/topics/topic/food-colours" }
+  },
+  {
+    "name": "Red 40, Yellow 5, Yellow 6",
+    "claim": "Banned in Europe.",
+    "reality": "Not banned. They are allowed in the EU and UK but require a warning label about children's activity and attention. The app shows them only when strictness includes warning labels.",
+    "source": { "title": "EU Regulation 1333/2008 (Annex V)", "url": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj" }
+  },
+  {
+    "name": "Aspartame (E951)",
+    "claim": "Banned in other countries.",
+    "reality": "Permitted in every region this app covers. IARC called it 'possibly carcinogenic' in 2023, but the WHO/FAO expert committee kept the same safe daily intake.",
+    "source": { "title": "WHO – Aspartame hazard and risk assessment results (2023)", "url": "https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released" }
+  },
+  {
+    "name": "High-fructose corn syrup",
+    "claim": "Banned in Europe.",
+    "reality": "Sold in the EU as glucose-fructose syrup. It used to be limited by EU sugar production quotas, which ended in 2017. It's a nutrition issue, not a banned additive.",
+    "source": { "title": "European Commission – Sugar market", "url": "https://agriculture.ec.europa.eu/farming/crop-productions-and-plant-based-products/sugar_en" }
+  },
+  {
+    "name": "BVO in sodas",
+    "claim": "A US-only ingredient still in Mountain Dew and other sodas.",
+    "reality": "Out of date. FDA banned BVO in 2024 (compliance by Aug 2025), and the big soda brands had already removed it.",
+    "source": { "title": "FDA – Brominated Vegetable Oil (BVO)", "url": "https://www.fda.gov/food/food-additives-petitions/brominated-vegetable-oil-bvo" }
+  },
+  {
+    "name": "Carrageenan (E407)",
+    "claim": "Banned in Europe.",
+    "reality": "Permitted in the EU in most foods. It is not permitted in infant formula for babies under 4 months.",
+    "source": { "title": "EU food additives database", "url": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en" }
+  }
+]
